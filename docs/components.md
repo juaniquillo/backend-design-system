@@ -10,6 +10,8 @@ Livewire attributes through `attributes(array $attributes)`.
 - [Component reference](#component-reference)
 - [Variants and sizes](#variants-and-sizes)
 - [Cards and composition](#cards-and-composition)
+- [Section attributes](#section-attributes)
+- [Stats](#stats)
 - [Forms and fields](#forms-and-fields)
 - [Alerts](#alerts)
 - [Text and headings](#text-and-headings)
@@ -31,10 +33,10 @@ Livewire attributes through `attributes(array $attributes)`.
 | `Badge` | `label()`, `variant(BadgeVariant)` |
 | `Breadcrumb` | `items(array)` |
 | `Button` | `label()`, `variant(ButtonVariant)`, `size(Size)`, `type(string)`, `disabled(bool)`, `loading(bool)` |
-| `Card` | `title()`, `body()`, `footer()`, `titleLevel(int)` |
+| `Card` | `title()`, `body()`, `footer()`, `titleLevel(int)`, `titleAttributes(array)`, `bodyAttributes(array)`, `footerAttributes(array)` |
 | `Checkbox` | `name()`, `value()`, `label()`, `checked(bool)`, `disabled(bool)`, `required(bool)` |
 | `ChoiceGroup` | `legend(string)`, `choices(array)`, `error()`, `id(?string)` |
-| `Dialog` | `title()`, `body()`, `footer()`, `titleLevel(int)`, `open(bool)`, `id(?string)` |
+| `Dialog` | `title()`, `body()`, `footer()`, `titleLevel(int)`, `open(bool)`, `id(?string)`, `titleAttributes(array)`, `bodyAttributes(array)`, `footerAttributes(array)` |
 | `Divider` | attributes only |
 | `Field` | `label()`, `input()`, `error()`, `id()`, `required(bool)` |
 | `Form` | `action()`, `method()`, `fields(array)`, `actions()`, `csrf(bool)`, `methodInput(bool)` |
@@ -46,6 +48,7 @@ Livewire attributes through `attributes(array $attributes)`.
 | `Radio` | `name()`, `value()`, `label()`, `checked(bool)`, `disabled(bool)`, `required(bool)` |
 | `Select` | `name()`, `options(array)`, `value()`, `disabled(bool)`, `required(bool)` |
 | `Stack` | `children(array)`, `space(Size)` |
+| `Stat` | `label(string)`, `value(string)`, `delta(string, Trend)`, `size(Size)` |
 | `Table` | `headers(array)`, `rows(array)`, `footer(array)`, `caption()`, `empty()` |
 | `Tabs` | `items(array)`, `label(string)` |
 | `Text` | `text(string)`, `size(Size)`, `inline(bool)` |
@@ -99,6 +102,70 @@ echo Card::make()
 
 `component()` remains available when you need the underlying backend component's
 full API (attributes, themes, Livewire) before a slot takes it.
+
+The bundled designs lay the card out as a full-height column: the container is
+`flex h-full flex-col`, the body centres its content with `my-auto`, and the footer stays
+at the bottom with `mt-auto`. Cards sharing a grid row stretch to equal height and share
+a footer baseline. A card without free space renders as before.
+
+## Section attributes
+
+`Card` and `Dialog` build a title, a body and a footer. `attributes()` reaches the
+container only; the section hooks reach one section, so a single card can take a
+centred body or an Alpine binding without changing the shared card theme:
+
+```php
+use Juaniquillo\BackendDesignSystem\Components\Card;
+
+echo Card::make()
+    ->title('Revenue')
+    ->body($chart)
+    ->footer('Updated hourly')
+    ->bodyAttributes(['class' => 'text-center', 'x-show' => 'expanded'])
+    ->footerAttributes(['data-foot' => 'revenue']);
+```
+
+- `titleAttributes()` puts the attributes on the heading element when the title is a
+  string, and on the title section when the title is a component.
+- `bodyAttributes()` and `footerAttributes()` put them on their section.
+- Each array merges with itself across calls; the last value wins per attribute.
+- `class` combines with the section's theme classes, the same way it does for
+  `attributes()`.
+
+Dialog uses the same three hooks.
+
+## Stats
+
+`Stat` renders a single headline number with a label and an optional change. It is
+composed from `<dl>`, `<dt>` and `<dd>`, so assistive technology reads "Revenue: 12,340".
+The label comes first in the DOM and the reverse flex column puts the value on top
+visually.
+
+```php
+use Juaniquillo\BackendDesignSystem\Components\Stat;
+use Juaniquillo\BackendDesignSystem\Theme\Size;
+use Juaniquillo\BackendDesignSystem\Theme\Trend;
+
+Stat::make()
+    ->label('Revenue')
+    ->value('$12,340')
+    ->delta('12.5%', Trend::Up)
+    ->size(Size::Lg);
+```
+
+`Trend::Up`, `Trend::Down` and `Trend::Flat` select the delta colour and the visually
+hidden word (`increase`, `decrease`, `no change`). The arrow is `aria-hidden`, so the
+direction never depends on colour alone. `size()` changes the value only; the label and
+delta keep their scale.
+
+A grid of stats reads well inside cards:
+
+```php
+Inline::make()->children([
+    Card::make()->body(Stat::make()->label('Revenue')->value('$12,340')),
+    Card::make()->body(Stat::make()->label('Churn')->value('1.8%')),
+]);
+```
 
 ## Forms and fields
 
@@ -351,6 +418,19 @@ Button::make()
     ->attributes(['wire:click' => 'save', 'data-test' => 'save-button']);
 ```
 
+The contract is stable and applies to every component:
+
+- Theme classes and the classes you pass always combine; yours come first, then the
+  theme's.
+- Calling `attributes()` twice merges the arrays; the later value wins for the same key.
+- Two `class` values do not concatenate across calls. Pass one `class` string per
+  element when you need several utilities, or put the second set on a section or item
+  hook.
+
+`attributes()` styles the primary element. For styling inside a component, use the
+section hooks on `Card`/`Dialog` and the item `attributes` on `Tabs`/`Breadcrumb`/`Table`
+rather than reaching for the container.
+
 ## Accessibility
 
 - `Field` associates its label and control through `for`/`id`, and wires `required`,
@@ -367,6 +447,8 @@ Button::make()
 - `Table` adds `scope="col"` to every header cell and spans its `empty()` row across the
   header columns.
 - `Alert::live()` produces the correct live region role.
+- `Stat` renders `<dl>`/`<dt>`/`<dd>`, keeps the label first in the DOM, and gives the
+  delta a hidden direction word, so the trend is never colour-only.
 - `required` and `disabled` are rendered as real HTML attributes, not just visual
   state.
 - `Button::loading()` disables the button and adds `aria-busy="true"`.

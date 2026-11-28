@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Juaniquillo\BackendDesignSystem\Concerns;
 
+use Illuminate\Contracts\Support\Htmlable;
 use Juaniquillo\BackendComponents\Enums\ComponentEnum;
 use Juaniquillo\BackendComponents\Factories\ComponentFactory;
 use Juaniquillo\BackendComponents\MainBackendComponent;
@@ -58,16 +59,18 @@ trait IsDesignComponent
         return $content instanceof DesignComponent ? $content->component() : $content;
     }
 
-    public function component(): MainBackendComponent
+    public function component(): BackendComponent
     {
         return $this->build();
     }
 
-    abstract protected function build(): MainBackendComponent;
+    abstract protected function build(): BackendComponent;
 
     public function toHtml(): string
     {
-        return $this->component()->toHtml();
+        $component = $this->component();
+
+        return $component instanceof Htmlable ? $component->toHtml() : '';
     }
 
     /**

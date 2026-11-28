@@ -17,6 +17,7 @@ their own: every Tailwind class they render comes from the active design's theme
 - [Tailwind](#tailwind)
 - [Editing a bundled design](#editing-a-bundled-design)
 - [Dark mode](#dark-mode)
+- [Linting a design](#linting-a-design)
 
 ## Configuration
 
@@ -227,6 +228,7 @@ A design folder must provide:
 | `radio` | `container`, `box`, `label` |
 | `select` | `default`, `state.disabled` |
 | `stack` | `container` |
+| `stat` | `container`, `head`, `value`, `value-sm`, `value-lg`, `label`, `delta`, `delta-up`, `delta-down`, `delta-flat`, `screen-reader` |
 | `table` | `container`, `table`, `caption`, `head`, `header`, `body`, `row`, `cell`, `foot`, `empty` |
 | `tabs` | `container`, `list`, `item`, `link`, `state.current` |
 | `textarea` | `default`, `state.disabled` |
@@ -309,3 +311,67 @@ recommended path for production themes.
 
 Adaptive designs emit `dark:` utilities and follow your Tailwind dark-mode strategy:
 `media` by default, or `class`/`selector` when the application uses a theme toggle.
+
+## Linting a design
+
+The package ships the same checks as an Artisan command:
+
+```bash
+php artisan design-system:lint
+```
+
+It lints every configured design and prints one line per finding with the design, theme
+file and variant. It exits with `0` when there are no errors, and `1` when there are.
+
+| Option | Meaning |
+|---|---|
+| `--design=app` | Lint only this design; repeat for several |
+| `--reference=base-dual` | Design to compare files and keys against |
+| `--ignore=bg-white` | Colour utility to leave alone; repeat for several |
+| `--strict` | Fail on warnings too |
+
+What it checks:
+
+| Check | Severity |
+|---|---|
+| A theme file is missing compared with the reference design | Error |
+| A variant key is missing compared with the reference design | Error |
+| A theme file does not return an array | Error |
+| A variant value is not a string | Error |
+| A `none`/`always` design uses `dark:` classes | Error |
+| An adaptive design has a colour utility without a `dark:` counterpart | Warning |
+| A theme file exists that the reference design does not have | Warning |
+
+The reference defaults to `base-dual` when it is configured. Without a reference the
+completeness checks are skipped and the command says so. Empty variant values are
+allowed: a design can deliberately render no classes for a variant, as the bundled
+`radius` files do.
+
+The dark-pair check is a heuristic. It reads Tailwind colour utilities (`bg-`, `text-`,
+`border-`, `ring-`, `divide-`, `from-`, `via-`, `to-`, `placeholder-`, `fill-`,
+`stroke-`, `outline-`, `decoration-`, `accent-`, `caret-`) and pairs them by role and
+variant, so `hover:bg-zinc-100` expects `dark:hover:bg-zinc-800`. Arbitrary values such
+as `bg-[url(...)]` and non-colour utilities such as `text-sm`, `border-2` or
+`text-opacity-50` are ignored. Use `--ignore` for the occasional deliberate exception,
+for example a light-only surface that already has enough contrast in dark mode.
+
+Run it from the application's test suite too:
+
+```php
+use Juaniquillo\BackendDesignSystem\Designs\DesignResolver;
+use Juaniquillo\BackendDesignSystem\Theme\ThemeLinter;
+
+it('keeps every design lint-clean', function () {
+    $resolver = app(DesignResolver::class);
+    $linter = app(ThemeLinter::class);
+
+    $reference = $resolver->resolve('base-dual');
+
+    foreach ($resolver->all() as $design) {
+        expect($linter->lint($design, $reference))->toBe([]);
+    }
+});
+```
+
+The bundled designs lint clean, so any finding in an application design is either a
+real gap or an explicit `--ignore`.

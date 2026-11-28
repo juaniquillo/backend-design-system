@@ -22,11 +22,13 @@ use Juaniquillo\BackendDesignSystem\Components\Link;
 use Juaniquillo\BackendDesignSystem\Components\Radio;
 use Juaniquillo\BackendDesignSystem\Components\Select;
 use Juaniquillo\BackendDesignSystem\Components\Stack;
+use Juaniquillo\BackendDesignSystem\Components\Stat;
 use Juaniquillo\BackendDesignSystem\Components\Table;
 use Juaniquillo\BackendDesignSystem\Components\Tabs;
 use Juaniquillo\BackendDesignSystem\Components\Text;
 use Juaniquillo\BackendDesignSystem\Components\Textarea;
 use Juaniquillo\BackendDesignSystem\Designs\Design;
+use Juaniquillo\BackendDesignSystem\Theme\Trend;
 
 it('renders every component with a bundled design', function (string $key) {
     config(['backend-design-system.default' => $key]);
@@ -73,6 +75,7 @@ it('renders every component with a bundled design', function (string $key) {
             Text::make($design)->text('One'),
             Text::make($design)->text('Two'),
         ]),
+        Stat::make($design)->label('Revenue')->value('$12,340')->delta('12.5%', Trend::Up),
         Table::make($design)
             ->caption('Team members')
             ->headers(['Name', 'Role'])

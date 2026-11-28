@@ -81,10 +81,10 @@ Every component has `make(?Design $design = null)` and `attributes(array $attrib
 | `Badge` | `label()`, `variant(BadgeVariant)` |
 | `Breadcrumb` | `items(array)` |
 | `Button` | `label()`, `variant(ButtonVariant)`, `size(Size)`, `type(string)`, `disabled(bool)`, `loading(bool)` |
-| `Card` | `title()`, `body()`, `footer()`, `titleLevel(int)` |
+| `Card` | `title()`, `body()`, `footer()`, `titleLevel(int)`, `titleAttributes(array)`, `bodyAttributes(array)`, `footerAttributes(array)` |
 | `Checkbox` | `name()`, `value()`, `label()`, `checked(bool)`, `disabled(bool)`, `required(bool)` |
 | `ChoiceGroup` | `legend(string)`, `choices(array)`, `error()`, `id(?string)` |
-| `Dialog` | `title()`, `body()`, `footer()`, `titleLevel(int)`, `open(bool)`, `id(?string)` |
+| `Dialog` | `title()`, `body()`, `footer()`, `titleLevel(int)`, `open(bool)`, `id(?string)`, `titleAttributes(array)`, `bodyAttributes(array)`, `footerAttributes(array)` |
 | `Divider` | attributes only |
 | `Field` | `label()`, `input()`, `error()`, `id()`, `required(bool)` |
 | `Form` | `action()`, `method()`, `fields(array)`, `actions()`, `csrf(bool)`, `methodInput(bool)` |
@@ -96,6 +96,7 @@ Every component has `make(?Design $design = null)` and `attributes(array $attrib
 | `Radio` | `name()`, `value()`, `label()`, `checked(bool)`, `disabled(bool)`, `required(bool)` |
 | `Select` | `name()`, `options(array)`, `value()`, `disabled(bool)`, `required(bool)` |
 | `Stack` | `children(array)`, `space(Size)` |
+| `Stat` | `label(string)`, `value(string)`, `delta(string, Trend)`, `size(Size)` |
 | `Table` | `headers(array)`, `rows(array)`, `footer(array)`, `caption()`, `empty()` |
 | `Tabs` | `items(array)`, `label(string)` |
 | `Text` | `text(string)`, `size(Size)`, `inline(bool)` |
@@ -124,6 +125,7 @@ use Juaniquillo\BackendDesignSystem\Components\Link;
 use Juaniquillo\BackendDesignSystem\Components\Radio;
 use Juaniquillo\BackendDesignSystem\Components\Select;
 use Juaniquillo\BackendDesignSystem\Components\Stack;
+use Juaniquillo\BackendDesignSystem\Components\Stat;
 use Juaniquillo\BackendDesignSystem\Components\Table;
 use Juaniquillo\BackendDesignSystem\Components\Tabs;
 use Juaniquillo\BackendDesignSystem\Components\Text;
@@ -138,6 +140,7 @@ use Juaniquillo\BackendDesignSystem\Theme\BadgeVariant;
 use Juaniquillo\BackendDesignSystem\Theme\ButtonVariant;
 use Juaniquillo\BackendDesignSystem\Theme\HeadingLevel;
 use Juaniquillo\BackendDesignSystem\Theme\Size;
+use Juaniquillo\BackendDesignSystem\Theme\Trend;
 ```
 
 | Enum | Cases |
@@ -148,6 +151,7 @@ use Juaniquillo\BackendDesignSystem\Theme\Size;
 | `HeadingLevel` | `H1`, `H2`, `H3`, `H4`, `H5`, `H6` |
 | `Size` | `Sm`, `Md`, `Lg` |
 | `State` | `Disabled`, `Loading`, `Current` |
+| `Trend` | `Up`, `Down`, `Flat` |
 
 ## Common patterns
 
@@ -190,6 +194,43 @@ Card::make()
 
 Slots take strings, design components or backend components, so `component()` is not
 needed to nest a component. `Card::titleLevel()` defaults to 3 and is clamped to 1–6.
+
+The bundled designs make the card a full-height column, so cards in a grid row share a
+footer baseline. If the application publishes or copies a design, add
+`flex h-full flex-col` to `card.container`, `my-auto` to `card.body` and `mt-auto` to
+`card.foot` to match.
+
+### Section attributes
+
+`attributes()` styles the card container. To style one card's title, body or footer
+without changing the shared `card` theme, use the section hooks:
+
+```php
+Card::make()
+    ->title('Revenue')
+    ->body($chart)
+    ->bodyAttributes(['class' => 'text-center', 'x-show' => 'expanded'])
+    ->footerAttributes(['data-foot' => 'revenue']);
+```
+
+`titleAttributes()` lands on the heading element for a string title and on the title
+section for a component title. Each hook merges across calls; `class` combines with the
+section's theme classes. `Dialog` has the same three hooks.
+
+### Stats
+
+```php
+Stat::make()
+    ->label('Revenue')
+    ->value('$12,340')
+    ->delta('12.5%', Trend::Up)
+    ->size(Size::Lg);
+```
+
+`Stat` renders `<dl>`/`<dt>`/`<dd>` with the label first in the DOM and the value on
+top visually. `Trend::Up`, `Trend::Down` and `Trend::Flat` pick the delta colour and a
+visually hidden direction word, so direction never depends on colour. Compose it inside
+a `Card` for a KPI grid.
 
 ### Field with a built control
 
@@ -355,7 +396,13 @@ Button::make()
     ->attributes(['wire:click' => 'save', 'data-test' => 'save-button']);
 ```
 
-Use `attributes()` only for HTML or Livewire behaviour. Styling belongs in themes.
+Use `attributes()` only for HTML or Livewire behaviour. Styling belongs in themes or in
+the section hooks. The merge contract is stable:
+
+- theme classes and passed classes combine, with yours first;
+- calling `attributes()` twice merges the arrays, and the later value wins per key;
+- two `class` values do not concatenate across calls, so pass one `class` string per
+  element.
 
 ### Item attributes
 
@@ -582,6 +629,19 @@ Required files and keys:
 A missing file or key throws when the component renders. Fix the theme, not the
 component.
 
+### Linting
+
+Run the linter after changing theme files:
+
+```bash
+php artisan design-system:lint
+```
+
+It reports missing files or variants against a reference design (`base-dual` by default)
+and colour utilities without a `dark:` counterpart. Add `--design=app` to lint one
+design, `--ignore=bg-white` for a deliberate exception, and `--strict` to fail on
+warnings. Errors fail the command with exit code 1.
+
 ### Tailwind
 
 Tailwind needs to see the theme classes. Either publish the themes or point `@source` at
@@ -648,6 +708,8 @@ folder and a custom `ThemeManager`.
 - `Link::current()` adds `aria-current="page"`; `external()` adds a safe `rel`.
 - `Accordion` uses native `<details>`/`<summary>`, so disclosure works without JavaScript.
 - `Alert::live()` adds the correct live region role.
+- `Stat` keeps `<dl>` semantics, reads the label before the value, and adds a hidden
+  direction word to the delta.
 - `required`, `disabled` and `aria-busy` become real HTML attributes.
 
 Pass validation messages to `Field::error()`; the package does not read Laravel's error
@@ -671,6 +733,9 @@ bag automatically.
 - Hand-writing icon + text HTML inside a link or button instead of a component label.
 - Putting per-item `attributes()` on the `Tabs`/`Breadcrumb` container instead of the item.
 - Passing a design component directly in a `CellBag`; call `->component()` first.
+- Styling one card by editing the shared `card` theme instead of using
+  `bodyAttributes()` or `footerAttributes()`.
+- Skipping `design-system:lint` after changing an application theme.
 
 ## Verification
 
