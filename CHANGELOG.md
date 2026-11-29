@@ -5,6 +5,26 @@ All notable changes to `backend-design-system` will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [v0.5.0] - 2026-11-28
+
+### Changed (visual)
+
+- The bundled `base`, `base-dark` and `base-dual` cards are now full-height columns: `container` adds `flex h-full flex-col`, `body` adds `my-auto` and `foot` adds `mt-auto`. Cards sharing a grid row stretch to equal height, the body centres in the free space and the footer stays at the bottom. A card without free space looks the same as before. Published or app-owned copies keep the old layout until the three classes are added.
+- The bundled designs use a page heading ladder: `h1` is `text-4xl ... lg:text-5xl`, `h2` is `text-2xl ... lg:text-3xl`, `h3`/`h4` step down to `text-lg`/`text-base`, and `h5`/`h6` become small uppercase kickers. Page titles dominate and small headings stop competing with body copy. Card titles keep their own size; the ladder applies to `Heading` only.
+- `DesignComponent::component()` now advertises `BackendComponent`, the interface it always implemented, instead of the narrower `MainBackendComponent`. Built-in components still return a `MainBackendComponent` at runtime, so `attributes()`, themes and Livewire keep working; only the static return type is wider. This lets `Stat` render native list elements through the internal `Element` component.
+- Application designs need a `stat` theme file after this release. `design-system:lint` reports it as missing until it is added; copy the bundled `stat.blade.php` and adjust the colours.
+
+### Added
+
+- `Card::titleAttributes()`, `Card::bodyAttributes()` and `Card::footerAttributes()`, with the same hooks on `Dialog`, so one section can take attributes without changing the shared theme. A string title puts its attributes on the heading; a component title puts them on the title section.
+- `design-system:lint`, backed by `Juaniquillo\BackendDesignSystem\Theme\ThemeLinter`, to check theme files for missing files or variants against a reference design, malformed values, `dark:` classes in light-only designs and colour utilities without a dark counterpart. Errors fail the command; warnings fail under `--strict`.
+- `DesignResolver`, which resolves any configured design and lists them, instead of only the default.
+- `docs/branding.md`, covering brand tokens, app-local theme groups, a `currentColor` mark and the boundary between the design and the page.
+- `docs/components.md` now documents the attribute merge contract and the section hooks.
+- `Stat` for headline figures, with `<dl>`/`<dt>`/`<dd>` semantics, a label, a value, an optional delta and `size()`.
+- `Trend` (`Up`, `Down`, `Flat`) selects the delta colour and adds a visually hidden direction word, so the trend never depends on colour alone.
+- A `stat` theme group in `base`, `base-dark` and `base-dual`.
+
 ## [v0.4.0] - 2026-11-27
 
 ### Added

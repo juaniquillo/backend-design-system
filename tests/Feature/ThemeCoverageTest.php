@@ -126,6 +126,7 @@ dataset('theme keys', [
     'radio' => ['radio', ['container', 'box', 'label']],
     'select' => ['select', [Look::Default->value, State::Disabled->value]],
     'stack' => ['stack', ['container']],
+    'stat' => ['stat', ['container', 'head', 'value', 'value-sm', 'value-lg', 'label', 'delta', 'delta-up', 'delta-down', 'delta-flat', 'screen-reader']],
     'table' => ['table', ['container', 'table', 'caption', 'head', 'header', 'body', 'row', 'cell', 'foot', 'empty']],
     'tabs' => ['tabs', ['container', 'list', 'item', 'link', State::Current->value]],
     'textarea' => ['textarea', [Look::Default->value, State::Disabled->value]],

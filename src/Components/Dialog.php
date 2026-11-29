@@ -6,12 +6,14 @@ namespace Juaniquillo\BackendDesignSystem\Components;
 
 use Juaniquillo\BackendComponents\Enums\ComponentEnum;
 use Juaniquillo\BackendComponents\MainBackendComponent;
+use Juaniquillo\BackendDesignSystem\Concerns\HasSections;
 use Juaniquillo\BackendDesignSystem\Concerns\IsDesignComponent;
 use Juaniquillo\BackendDesignSystem\Contracts\DesignComponent;
 use Juaniquillo\BaseBackendComponent\Contracts\BackendComponent;
 
 final class Dialog implements DesignComponent
 {
+    use HasSections;
     use IsDesignComponent;
 
     private string|DesignComponent|BackendComponent|null $title = null;
@@ -83,7 +85,7 @@ final class Dialog implements DesignComponent
         if ($title !== null) {
             $titleSection = $title instanceof BackendComponent
                 ? $this->section($title, 'title')
-                : $this->heading($title);
+                : $this->heading($title)->setAttributes($this->sectionAttributes('title'));
 
             if ($this->id !== null) {
                 $titleSection->setAttribute('id', $this->id.'-title');
@@ -144,6 +146,7 @@ final class Dialog implements DesignComponent
         return $this->makeComponent(ComponentEnum::DIV)
             ->setThemeManager($this->design->themeManager)
             ->setContent($content)
-            ->setTheme('dialog', $variant);
+            ->setTheme('dialog', $variant)
+            ->setAttributes($this->sectionAttributes($variant));
     }
 }

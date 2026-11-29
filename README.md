@@ -31,11 +31,17 @@ echo Button::make()->label('Save')->variant(ButtonVariant::Primary);
 - **No baseline JavaScript.** Every component is server-rendered HTML.
 - **Tailwind friendly.** Published themes live under `resources/views`, so Tailwind's
   default scan finds their classes without an `@source` line.
+- **Style one element at a time.** `attributes()` reaches the primary element; `Card` and
+  `Dialog` also expose title, body and footer hooks, so one card can change without
+  touching the shared theme.
+- **Lintable themes.** `php artisan design-system:lint` checks every design for missing
+  files, missing variants and colour utilities without a dark counterpart.
 
 ## Documentation
 
 - [Components and Accessibility](docs/components.md)
 - [Theming and Configuration](docs/theming.md)
+- [Branding on Top of the Design System](docs/branding.md)
 
 ## Requirements
 
@@ -111,7 +117,7 @@ In Blade, echo the component directly. It is `Htmlable`, so Blade does not escap
 
 ## Components
 
-The package ships 24 server-rendered components covering typography, layout, forms,
+The package ships 25 server-rendered components covering typography, layout, forms,
 feedback, disclosure, navigation, tables and dialogs. Slots accept strings, design
 components or backend components directly, and wire accessibility attributes (`for`/`id`,
 `required`, `disabled`, `aria-invalid`, `aria-describedby`, `aria-labelledby`,
@@ -150,6 +156,16 @@ php artisan design-system:make-theme app
 See [docs/theming.md](docs/theming.md) for configuration options, custom designs and
 theme managers, required theme keys, Tailwind setup and dark mode rules.
 
+Check an application design before opening a pull request:
+
+```bash
+php artisan design-system:lint
+```
+
+It reports missing files or variants against a reference design and colour utilities
+without a dark counterpart. Use `--strict` to fail on warnings too, and `--design=app` to
+lint one design.
+
 ## Testing
 
 ```bash
@@ -175,12 +191,11 @@ php artisan boost:add-skill https://github.com/juaniquillo/backend-design-system
 |---|---|
 | `src/` | Package source (`Juaniquillo\BackendDesignSystem`) |
 | `config/` | Publishable `backend-design-system.php` configuration |
-| `docs/` | Component, accessibility and theming documentation |
+| `docs/` | Component, accessibility, theming and branding documentation |
 | `resources/views/backend-design-system/` | Bundled theme files for the three designs |
 | `resources/boost/skills/` | Boost skill for building UIs with the package |
 | `tests/` | Pest feature, unit and architecture tests |
 | `workbench/` | Disposable Laravel app powered by Orchestra Testbench |
-| `.agents/skills/` | Laravel best-practices skill for package development |
 
 ## Support
 

@@ -8,13 +8,11 @@ use Illuminate\Contracts\Config\Repository;
 use Illuminate\Contracts\Foundation\Application;
 use Illuminate\Filesystem\Filesystem;
 use Illuminate\Support\ServiceProvider;
-use InvalidArgumentException;
+use Juaniquillo\BackendDesignSystem\Console\Commands\LintCommand;
 use Juaniquillo\BackendDesignSystem\Console\Commands\MakeThemeCommand;
 use Juaniquillo\BackendDesignSystem\Console\ThemeScaffolder;
-use Juaniquillo\BackendDesignSystem\Designs\DarkMode;
 use Juaniquillo\BackendDesignSystem\Designs\Design;
-use Juaniquillo\BaseBackendComponent\Contracts\ThemeManager;
-use Juaniquillo\BaseBackendComponent\Themes\GenericThemeManager;
+use Juaniquillo\BackendDesignSystem\Designs\DesignResolver;
 
 class BackendDesignSystemServiceProvider extends ServiceProvider
 {
@@ -28,7 +26,12 @@ class BackendDesignSystemServiceProvider extends ServiceProvider
             'backend-design-system',
         );
 
-        $this->app->singleton(Design::class, fn (Application $app): Design => $this->resolveDesign($app->make(Repository::class)));
+        $this->app->singleton(DesignResolver::class, fn (Application $app): DesignResolver => new DesignResolver(
+            $app->make(Repository::class),
+            $app->resourcePath(),
+        ));
+
+        $this->app->singleton(Design::class, fn (Application $app): Design => $app->make(DesignResolver::class)->default());
 
         $this->app->singleton(ThemeScaffolder::class, fn (Application $app): ThemeScaffolder => new ThemeScaffolder(
             $app->make(Filesystem::class),
@@ -61,68 +64,8 @@ class BackendDesignSystemServiceProvider extends ServiceProvider
         if ($this->app->runningInConsole()) {
             $this->commands([
                 MakeThemeCommand::class,
+                LintCommand::class,
             ]);
         }
-    }
-
-    private function resolveDesign(Repository $config): Design
-    {
-        $key = $config->get('backend-design-system.default', 'base');
-
-        if (! is_string($key) || $key === '') {
-            throw new InvalidArgumentException('The default design must be a non-empty string.');
-        }
-
-        $definition = $config->get("backend-design-system.designs.{$key}");
-
-        if (! is_array($definition)) {
-            throw new InvalidArgumentException("Unknown design '{$key}'.");
-        }
-
-        $label = $definition['label'] ?? $key;
-
-        return new Design(
-            key: $key,
-            label: is_string($label) ? $label : $key,
-            themeManager: $this->themeManager($key, $definition),
-            darkMode: $this->darkMode($key, $definition['dark'] ?? 'none'),
-        );
-    }
-
-    /**
-     * @param  array<mixed>  $definition
-     */
-    private function themeManager(string $key, array $definition): ThemeManager
-    {
-        $manager = $definition['manager'] ?? null;
-
-        if (is_string($manager) && $manager !== '') {
-            if (! is_a($manager, ThemeManager::class, true)) {
-                throw new InvalidArgumentException("Design '{$key}' names '{$manager}', which is not a ThemeManager.");
-            }
-
-            /** @var class-string<ThemeManager> $manager */
-            return new $manager;
-        }
-
-        $path = $definition['path'] ?? null;
-
-        if (! is_string($path) || trim($path) === '') {
-            throw new InvalidArgumentException("Design '{$key}' needs a manager class or a theme path.");
-        }
-
-        return (new GenericThemeManager($this->app->resourcePath(trim($path))))
-            ->setThemeExtension('.blade.php');
-    }
-
-    private function darkMode(string $key, mixed $mode): DarkMode
-    {
-        $darkMode = is_string($mode) ? DarkMode::tryFrom($mode) : null;
-
-        if ($darkMode === null) {
-            throw new InvalidArgumentException("Design '{$key}' has an unknown dark mode.");
-        }
-
-        return $darkMode;
     }
 }
