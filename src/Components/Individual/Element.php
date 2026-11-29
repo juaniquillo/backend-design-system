@@ -86,7 +86,7 @@ final class Element implements BackendComponent, ContentsComponent, Htmlable, Th
             'name' => $this->tag,
             'component' => self::class,
             'attributes' => $this->getAttributes(),
-            'contents' => new DefaultContentsComponent($this->getContents())->toArray(),
+            'contents' => (new DefaultContentsComponent($this->getContents()))->toArray(),
             'theme' => [
                 'manager' => $this->getThemeManager()::class,
                 'themes' => $this->getThemes(),
