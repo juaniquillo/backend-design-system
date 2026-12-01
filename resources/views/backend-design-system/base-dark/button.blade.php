@@ -1,7 +1,6 @@
 <?php
 
 use Juaniquillo\BackendDesignSystem\Theme\ButtonVariant;
-use Juaniquillo\BackendDesignSystem\Theme\Size;
 use Juaniquillo\BackendDesignSystem\Theme\State;
 
 // Base dark: dark only.
@@ -11,9 +10,9 @@ return [
     ButtonVariant::Secondary->value => 'bg-zinc-800 text-zinc-100 hover:bg-zinc-700',
     ButtonVariant::Danger->value => 'bg-red-900 text-white hover:bg-red-800',
     ButtonVariant::Ghost->value => 'text-zinc-100 hover:bg-zinc-800',
-    Size::Sm->value => 'px-2 py-1 text-xs',
-    Size::Md->value => 'px-3 py-2 text-sm',
-    Size::Lg->value => 'px-4 py-2 text-base',
+    'size.sm' => 'px-2 py-1 text-xs',
+    'size.md' => 'px-3 py-2 text-sm',
+    'size.lg' => 'px-4 py-2 text-base',
     State::Disabled->value => 'opacity-50 cursor-not-allowed',
     State::Loading->value => 'opacity-75 cursor-wait',
 ];

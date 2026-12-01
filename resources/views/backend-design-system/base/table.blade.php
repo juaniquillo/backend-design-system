@@ -10,6 +10,6 @@ return [
     'body' => 'divide-y divide-zinc-200',
     'row' => 'hover:bg-zinc-50',
     'cell' => 'px-4 py-2 align-middle',
-    'foot' => 'border-t border-zinc-300 bg-zinc-50 font-medium text-zinc-900',
+    'footer' => 'border-t border-zinc-300 bg-zinc-50 font-medium text-zinc-900',
     'empty' => 'px-4 py-6 text-center text-zinc-600',
 ];

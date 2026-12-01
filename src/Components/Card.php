@@ -9,6 +9,7 @@ use Juaniquillo\BackendComponents\MainBackendComponent;
 use Juaniquillo\BackendDesignSystem\Concerns\HasSections;
 use Juaniquillo\BackendDesignSystem\Concerns\IsDesignComponent;
 use Juaniquillo\BackendDesignSystem\Contracts\DesignComponent;
+use Juaniquillo\BackendDesignSystem\Theme\HeadingLevel;
 use Juaniquillo\BaseBackendComponent\Contracts\BackendComponent;
 
 final class Card implements DesignComponent
@@ -22,7 +23,7 @@ final class Card implements DesignComponent
 
     private string|DesignComponent|BackendComponent|null $footer = null;
 
-    private int $titleLevel = 3;
+    private HeadingLevel $titleLevel = HeadingLevel::H3;
 
     public function title(string|DesignComponent|BackendComponent $title): static
     {
@@ -49,9 +50,11 @@ final class Card implements DesignComponent
      * The heading level of a string title, clamped to the six levels HTML
      * has. A card usually sits under a section heading, so it starts at 3.
      */
-    public function titleLevel(int $level): static
+    public function titleLevel(HeadingLevel|int $level): static
     {
-        $this->titleLevel = max(1, min(6, $level));
+        $this->titleLevel = $level instanceof HeadingLevel
+            ? $level
+            : $this->levelFromInt($level);
 
         return $this;
     }
@@ -78,7 +81,7 @@ final class Card implements DesignComponent
         }
 
         if ($footer !== null) {
-            $contents[] = $this->section($footer, 'foot');
+            $contents[] = $this->section($footer, 'footer');
         }
 
         return $this->makeComponent(ComponentEnum::DIV)
@@ -92,19 +95,30 @@ final class Card implements DesignComponent
     private function heading(string $text): BackendComponent
     {
         $enum = match ($this->titleLevel) {
-            1 => ComponentEnum::H1,
-            2 => ComponentEnum::H2,
-            4 => ComponentEnum::H4,
-            5 => ComponentEnum::H5,
-            6 => ComponentEnum::H6,
+            HeadingLevel::H1 => ComponentEnum::H1,
+            HeadingLevel::H2 => ComponentEnum::H2,
+            HeadingLevel::H4 => ComponentEnum::H4,
+            HeadingLevel::H5 => ComponentEnum::H5,
+            HeadingLevel::H6 => ComponentEnum::H6,
             default => ComponentEnum::H3,
         };
 
         return $this->makeComponent($enum)
             ->setThemeManager($this->design->themeManager)
             ->setContent($text)
-            ->setTheme('card', 'title')
-            ->setTheme('text', 'lg');
+            ->setTheme('card', 'title');
+    }
+
+    private function levelFromInt(int $level): HeadingLevel
+    {
+        return match (max(1, min(6, $level))) {
+            1 => HeadingLevel::H1,
+            2 => HeadingLevel::H2,
+            4 => HeadingLevel::H4,
+            5 => HeadingLevel::H5,
+            6 => HeadingLevel::H6,
+            default => HeadingLevel::H3,
+        };
     }
 
     /**

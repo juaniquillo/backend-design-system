@@ -5,6 +5,18 @@ All notable changes to `backend-design-system` will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [v0.6.0] - 2026-11-30
+
+### Changed (breaking)
+
+- The `foot` theme key is now `footer` in `card`, `dialog` and `table`. It matches `footer()` and `footerAttributes()`. App-owned themes must rename the key; `design-system:lint` reports it as missing.
+- `Size` values are bare tokens (`sm`, `md`, `lg`), so the shared `text` and `space` scales use them directly. Component theme files keep `size.sm`-style keys, and components add that prefix. A theme file that used `Size::Sm->value` as a key must use the literal `'size.sm'`.
+- `Tabs::label()` is now `Tabs::ariaLabel()`. It names the navigation landmark; `items()` holds the visible labels.
+- `Card::titleLevel()` and `Dialog::titleLevel()` accept a `HeadingLevel` case as well as an integer.
+- Breadcrumb item labels accept a design or backend component, matching `Tabs`. `Breadcrumb::separator()` changes the glyph.
+- `Stat::label()` and `Stat::value()` accept a component; `delta()` stays a string.
+- Card and dialog title size, checkbox and radio label size and gap, form gaps, and alert title and body now come from their component theme files instead of the shared `text` and `space` scales. App-owned designs must add `text-lg` to `card.title` and `dialog.title`, the label size and gap to `checkbox` and `radio`, the gaps to `form`, and the `title` and `body` keys to `alert`. The bundled alert body now renders `text-sm`.
+
 ## [v0.5.0] - 2026-11-28
 
 ### Changed (visual)

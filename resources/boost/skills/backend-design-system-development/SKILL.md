@@ -79,12 +79,12 @@ Every component has `make(?Design $design = null)` and `attributes(array $attrib
 | `Accordion` | `summary()`, `content()`, `open(bool)` |
 | `Alert` | `variant(AlertVariant)`, `title()`, `body()`, `live(bool)` |
 | `Badge` | `label()`, `variant(BadgeVariant)` |
-| `Breadcrumb` | `items(array)` |
+| `Breadcrumb` | `items(array)`, `separator(string)` |
 | `Button` | `label()`, `variant(ButtonVariant)`, `size(Size)`, `type(string)`, `disabled(bool)`, `loading(bool)` |
-| `Card` | `title()`, `body()`, `footer()`, `titleLevel(int)`, `titleAttributes(array)`, `bodyAttributes(array)`, `footerAttributes(array)` |
+| `Card` | `title()`, `body()`, `footer()`, `titleLevel(int\|HeadingLevel)`, `titleAttributes(array)`, `bodyAttributes(array)`, `footerAttributes(array)` |
 | `Checkbox` | `name()`, `value()`, `label()`, `checked(bool)`, `disabled(bool)`, `required(bool)` |
 | `ChoiceGroup` | `legend(string)`, `choices(array)`, `error()`, `id(?string)` |
-| `Dialog` | `title()`, `body()`, `footer()`, `titleLevel(int)`, `open(bool)`, `id(?string)`, `titleAttributes(array)`, `bodyAttributes(array)`, `footerAttributes(array)` |
+| `Dialog` | `title()`, `body()`, `footer()`, `titleLevel(int\|HeadingLevel)`, `open(bool)`, `id(?string)`, `titleAttributes(array)`, `bodyAttributes(array)`, `footerAttributes(array)` |
 | `Divider` | attributes only |
 | `Field` | `label()`, `input()`, `error()`, `id()`, `required(bool)` |
 | `Form` | `action()`, `method()`, `fields(array)`, `actions()`, `csrf(bool)`, `methodInput(bool)` |
@@ -96,9 +96,9 @@ Every component has `make(?Design $design = null)` and `attributes(array $attrib
 | `Radio` | `name()`, `value()`, `label()`, `checked(bool)`, `disabled(bool)`, `required(bool)` |
 | `Select` | `name()`, `options(array)`, `value()`, `disabled(bool)`, `required(bool)` |
 | `Stack` | `children(array)`, `space(Size)` |
-| `Stat` | `label(string)`, `value(string)`, `delta(string, Trend)`, `size(Size)` |
+| `Stat` | `label()`, `value()`, `delta(string, Trend)`, `size(Size)` |
 | `Table` | `headers(array)`, `rows(array)`, `footer(array)`, `caption()`, `empty()` |
-| `Tabs` | `items(array)`, `label(string)` |
+| `Tabs` | `items(array)`, `ariaLabel(string)` |
 | `Text` | `text(string)`, `size(Size)`, `inline(bool)` |
 | `Textarea` | `name()`, `rows(int)`, `value()`, `placeholder()`, `disabled(bool)`, `required(bool)` |
 
@@ -198,7 +198,7 @@ needed to nest a component. `Card::titleLevel()` defaults to 3 and is clamped to
 The bundled designs make the card a full-height column, so cards in a grid row share a
 footer baseline. If the application publishes or copies a design, add
 `flex h-full flex-col` to `card.container`, `my-auto` to `card.body` and `mt-auto` to
-`card.foot` to match.
+`card.footer` to match.
 
 ### Section attributes
 
@@ -228,7 +228,8 @@ Stat::make()
 ```
 
 `Stat` renders `<dl>`/`<dt>`/`<dd>` with the label first in the DOM and the value on
-top visually. `Trend::Up`, `Trend::Down` and `Trend::Flat` pick the delta colour and a
+top visually. `label()` and `value()` accept a component, so a stat can carry an icon
+or a badge. `Trend::Up`, `Trend::Down` and `Trend::Flat` pick the delta colour and a
 visually hidden direction word, so direction never depends on colour. Compose it inside
 a `Card` for a KPI grid.
 
@@ -341,7 +342,8 @@ Breadcrumb::make()->items([
 ```
 
 `Accordion` uses native `<details>`/`<summary>`, so no JavaScript is required. The last
-breadcrumb item is the current page.
+breadcrumb item is the current page. `Breadcrumb::separator()` changes the glyph, and
+its styling comes from the `separator` theme key.
 
 ### Tables, dialogs and tabs
 
@@ -369,8 +371,8 @@ Tabs::make()->items([
 
 `Table` renders `<th scope="col">` headers and spans its `empty()` row across all header
 columns when `rows` is empty. `Dialog` renders a native `<dialog>` element and wires
-`aria-labelledby` when both `id` and `title` are given. `Tabs` renders a navigation list
-with `aria-current="page"` on the active tab.
+`aria-labelledby` when both `id` and `title` are given. `Tabs::ariaLabel()` names the navigation landmark. Each item label accepts a component,
+matching breadcrumb items.
 
 ### Choice groups
 
@@ -577,7 +579,6 @@ Theme files are `.blade.php` files that return arrays. They are not Blade templa
 <?php
 
 use Juaniquillo\BackendDesignSystem\Theme\ButtonVariant;
-use Juaniquillo\BackendDesignSystem\Theme\Size;
 use Juaniquillo\BackendDesignSystem\Theme\State;
 
 return [
@@ -587,27 +588,31 @@ return [
     ButtonVariant::Danger->value => 'bg-red-700 text-white hover:bg-red-800',
     ButtonVariant::Ghost->value => 'text-black hover:bg-zinc-100',
 
-    Size::Sm->value => 'px-2 py-1 text-xs',
-    Size::Md->value => 'px-3 py-2 text-sm',
-    Size::Lg->value => 'px-4 py-2 text-base',
+    'size.sm' => 'px-2 py-1 text-xs',
+    'size.md' => 'px-3 py-2 text-sm',
+    'size.lg' => 'px-4 py-2 text-base',
 
     State::Disabled->value => 'opacity-50 cursor-not-allowed',
 ];
 ```
+
+Component variants use prefixed keys (`size.sm`, `state.disabled`). Shared scales keep
+the bare tokens: `Size::Sm->value` is `sm`, and the `text` and `space` files key on
+`xs`, `sm`, `md` and `lg` directly.
 
 Required files and keys:
 
 | File | Keys |
 |---|---|
 | `accordion` | `container`, `summary`, `content` |
-| `alert` | `info`, `success`, `warning`, `danger` |
+| `alert` | `info`, `success`, `warning`, `danger`, `title`, `body` |
 | `badge` | `default`, `success`, `info`, `warning`, `danger` |
 | `breadcrumb` | `container`, `list`, `item`, `link`, `state.current`, `separator` |
 | `button` | `default`, `primary`, `secondary`, `danger`, `ghost`, `size.sm`, `size.md`, `size.lg`, `state.disabled`, `state.loading` |
-| `card` | `container`, `title`, `body`, `foot` |
+| `card` | `container`, `title`, `body`, `footer` |
 | `checkbox` | `container`, `box`, `label` |
 | `choice-group` | `container`, `legend`, `choices`, `error` |
-| `dialog` | `container`, `title`, `body`, `foot` |
+| `dialog` | `container`, `title`, `body`, `footer` |
 | `divider` | `default` |
 | `field` | `container`, `error` |
 | `form` | `container`, `actions` |
@@ -619,7 +624,7 @@ Required files and keys:
 | `radio` | `container`, `box`, `label` |
 | `select` | `default`, `state.disabled` |
 | `stack` | `container` |
-| `table` | `container`, `table`, `caption`, `head`, `header`, `body`, `row`, `cell`, `foot`, `empty` |
+| `table` | `container`, `table`, `caption`, `head`, `header`, `body`, `row`, `cell`, `footer`, `empty` |
 | `tabs` | `container`, `list`, `item`, `link`, `state.current` |
 | `textarea` | `default`, `state.disabled` |
 | `radius` | `none`, `sm`, `md`, `full` |

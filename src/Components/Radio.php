@@ -97,13 +97,11 @@ final class Radio implements DesignComponent
         $label = $this->makeComponent(ComponentEnum::LABEL)
             ->setThemeManager($this->design->themeManager)
             ->setTheme('radio', 'container')
-            ->setTheme('space', 'sm')
             ->setContents([
                 $box,
                 $this->makeComponent(ComponentEnum::SPAN)
                     ->setThemeManager($this->design->themeManager)
                     ->setTheme('radio', 'label')
-                    ->setTheme('text', 'sm')
                     ->setContent($this->label !== null ? $this->unwrap($this->label) : ''),
             ]);
 

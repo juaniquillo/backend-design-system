@@ -12,9 +12,9 @@ use InvalidArgumentException;
  *
  * Components name a look, a size and a state; this is the one place that
  * knows how the theme files spell them, so no component builds those keys
- * by hand. The enums carry their prefix in the value ("size.md"); a plain
- * string is still accepted and gets the prefix here, so the convention has
- * a single implementation.
+ * by hand. Size values are bare tokens, so the prefix is added here; State
+ * carries its prefix in the value because some components also use it
+ * directly against structural theme files.
  */
 final class ThemeVariants
 {
@@ -47,9 +47,9 @@ final class ThemeVariants
             return $this;
         }
 
-        return $size instanceof Size
-            ? $this->push((string) $size->value)
-            : $this->dimension(self::SIZE_PREFIX, $size, 'size');
+        $name = $size instanceof Size ? $size->value : $size;
+
+        return $this->dimension(self::SIZE_PREFIX, $name, 'size');
     }
 
     public function state(State|string|null $state): self

@@ -67,7 +67,7 @@ trait HasSections
         return match ($section) {
             'title' => $this->titleAttributes,
             'body' => $this->bodyAttributes,
-            'foot' => $this->footerAttributes,
+            'footer' => $this->footerAttributes,
             default => throw new InvalidArgumentException("Unknown section '{$section}'."),
         };
     }

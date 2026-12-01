@@ -31,12 +31,12 @@ Livewire attributes through `attributes(array $attributes)`.
 | `Accordion` | `summary()`, `content()`, `open(bool)` |
 | `Alert` | `variant(AlertVariant)`, `title()`, `body()`, `live(bool)` |
 | `Badge` | `label()`, `variant(BadgeVariant)` |
-| `Breadcrumb` | `items(array)` |
+| `Breadcrumb` | `items(array)`, `separator(string)` |
 | `Button` | `label()`, `variant(ButtonVariant)`, `size(Size)`, `type(string)`, `disabled(bool)`, `loading(bool)` |
-| `Card` | `title()`, `body()`, `footer()`, `titleLevel(int)`, `titleAttributes(array)`, `bodyAttributes(array)`, `footerAttributes(array)` |
+| `Card` | `title()`, `body()`, `footer()`, `titleLevel(int\|HeadingLevel)`, `titleAttributes(array)`, `bodyAttributes(array)`, `footerAttributes(array)` |
 | `Checkbox` | `name()`, `value()`, `label()`, `checked(bool)`, `disabled(bool)`, `required(bool)` |
 | `ChoiceGroup` | `legend(string)`, `choices(array)`, `error()`, `id(?string)` |
-| `Dialog` | `title()`, `body()`, `footer()`, `titleLevel(int)`, `open(bool)`, `id(?string)`, `titleAttributes(array)`, `bodyAttributes(array)`, `footerAttributes(array)` |
+| `Dialog` | `title()`, `body()`, `footer()`, `titleLevel(int\|HeadingLevel)`, `open(bool)`, `id(?string)`, `titleAttributes(array)`, `bodyAttributes(array)`, `footerAttributes(array)` |
 | `Divider` | attributes only |
 | `Field` | `label()`, `input()`, `error()`, `id()`, `required(bool)` |
 | `Form` | `action()`, `method()`, `fields(array)`, `actions()`, `csrf(bool)`, `methodInput(bool)` |
@@ -50,7 +50,7 @@ Livewire attributes through `attributes(array $attributes)`.
 | `Stack` | `children(array)`, `space(Size)` |
 | `Stat` | `label(string)`, `value(string)`, `delta(string, Trend)`, `size(Size)` |
 | `Table` | `headers(array)`, `rows(array)`, `footer(array)`, `caption()`, `empty()` |
-| `Tabs` | `items(array)`, `label(string)` |
+| `Tabs` | `items(array)`, `ariaLabel(string)` |
 | `Text` | `text(string)`, `size(Size)`, `inline(bool)` |
 | `Textarea` | `name()`, `rows(int)`, `value()`, `placeholder()`, `disabled(bool)`, `required(bool)` |
 
@@ -88,7 +88,8 @@ Badge::make()->label('Active')->variant(BadgeVariant::Success);
 Slots take strings, design components or backend components, so a component nests
 inside another without `component()`:
 
-`Card::titleLevel()` defaults to 3 and is clamped to the six HTML heading levels.
+`Card::titleLevel()` defaults to 3 and accepts a `HeadingLevel` case or an integer clamped
+to the six HTML levels.
 
 ```php
 use Juaniquillo\BackendDesignSystem\Components\Card;
@@ -139,7 +140,8 @@ Dialog uses the same three hooks.
 `Stat` renders a single headline number with a label and an optional change. It is
 composed from `<dl>`, `<dt>` and `<dd>`, so assistive technology reads "Revenue: 12,340".
 The label comes first in the DOM and the reverse flex column puts the value on top
-visually.
+visually. `label()` and `value()` accept a string, a design component or a backend
+component.
 
 ```php
 use Juaniquillo\BackendDesignSystem\Components\Stat;
@@ -214,7 +216,8 @@ echo Alert::make()
 ```
 
 `live()` adds `role="alert"` for warning and danger alerts, and `role="status"` for the
-others. Leave it off for alerts that are already on the page at load.
+others. Leave it off for alerts that are already on the page at load. A string title and
+body use the `alert.title` and `alert.body` theme keys; a component brings its own theme.
 
 ## Text and headings
 
@@ -301,15 +304,18 @@ Accordion::make()
     ->content('Ships in two business days.')
     ->open();
 
-Breadcrumb::make()->items([
-    ['label' => 'Home', 'href' => '/'],
-    ['label' => 'Billing', 'href' => '/billing'],
-    ['label' => 'Invoices'],
-]);
+Breadcrumb::make()
+    ->separator('›')
+    ->items([
+        ['label' => 'Home', 'href' => '/'],
+        ['label' => 'Billing', 'href' => '/billing'],
+        ['label' => 'Invoices'],
+    ]);
 ```
 
 `Accordion` uses native `<details>`/`<summary>`, so no JavaScript is required. The last
-breadcrumb item is the current page.
+breadcrumb item is the current page. `separator()` changes the glyph; its styling comes
+from the `separator` theme key.
 
 ## Tables, dialogs and tabs
 
@@ -351,7 +357,8 @@ with `aria-current="page"` on the active tab.
 
 `Tabs` and `Breadcrumb` accept an optional `attributes` array on each item. The attributes
 land on the generated `<a>` or `<span>` after `href`, `aria-current` and the theme, so
-consumer attributes win on collision. `Breadcrumb` never puts them on the `/` separator.
+consumer attributes win on collision. `Breadcrumb` never puts them on the separator.
+Both accept a component as the item label, so an icon can sit inside a tab or crumb.
 
 ```php
 use Juaniquillo\BackendDesignSystem\Components\Breadcrumb;

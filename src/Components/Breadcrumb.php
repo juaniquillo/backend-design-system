@@ -9,20 +9,30 @@ use Juaniquillo\BackendComponents\MainBackendComponent;
 use Juaniquillo\BackendDesignSystem\Concerns\IsDesignComponent;
 use Juaniquillo\BackendDesignSystem\Contracts\DesignComponent;
 use Juaniquillo\BackendDesignSystem\Theme\State;
+use Juaniquillo\BaseBackendComponent\Contracts\BackendComponent;
 
 final class Breadcrumb implements DesignComponent
 {
     use IsDesignComponent;
 
-    /** @var array<int, array{label: string, href?: string|null, attributes?: array<string, int|string|null>}> */
+    /** @var array<int, array{label: string|DesignComponent|BackendComponent, href?: string|null, attributes?: array<string, int|string|null>}> */
     private array $items = [];
 
+    private string $separator = '/';
+
     /**
-     * @param  array<int, array{label: string, href?: string|null, attributes?: array<string, int|string|null>}>  $items
+     * @param  array<int, array{label: string|DesignComponent|BackendComponent, href?: string|null, attributes?: array<string, int|string|null>}>  $items
      */
     public function items(array $items): static
     {
         $this->items = $items;
+
+        return $this;
+    }
+
+    public function separator(string $separator): static
+    {
+        $this->separator = $separator;
 
         return $this;
     }
@@ -36,7 +46,7 @@ final class Breadcrumb implements DesignComponent
         $count = count($this->items);
 
         foreach ($this->items as $index => $item) {
-            $label = $item['label'];
+            $label = $this->unwrap($item['label']);
             $href = $item['href'] ?? null;
             $current = $index === $count - 1;
             $hasHref = is_string($href) && $href !== '';
@@ -61,7 +71,7 @@ final class Breadcrumb implements DesignComponent
             if (! $current) {
                 $contents[] = $this->makeComponent(ComponentEnum::SPAN)
                     ->setThemeManager($this->design->themeManager)
-                    ->setContent('/')
+                    ->setContent($this->separator)
                     ->setTheme('breadcrumb', 'separator')
                     ->setAttribute('aria-hidden', 'true');
             }
