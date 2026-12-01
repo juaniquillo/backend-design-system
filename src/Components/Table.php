@@ -216,7 +216,7 @@ final class Table implements DesignComponent
                         ->setContents($cells)
                         ->setTheme('table', 'row'),
                 ])
-                ->setTheme('table', 'foot');
+                ->setTheme('table', 'footer');
         }
 
         $table = $this->makeComponent(ComponentEnum::TABLE)

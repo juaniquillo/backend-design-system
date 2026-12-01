@@ -71,7 +71,8 @@ final class Alert implements DesignComponent
                 ? $title
                 : $this->makeComponent(ComponentEnum::BOLD)
                     ->setThemeManager($this->design->themeManager)
-                    ->setContent($title);
+                    ->setContent($title)
+                    ->setTheme('alert', 'title');
         }
 
         if ($body !== null) {
@@ -79,7 +80,8 @@ final class Alert implements DesignComponent
                 ? $body
                 : $this->makeComponent(ComponentEnum::PARAGRAPH)
                     ->setThemeManager($this->design->themeManager)
-                    ->setContent($body);
+                    ->setContent($body)
+                    ->setTheme('alert', 'body');
         }
 
         $attributes = [];

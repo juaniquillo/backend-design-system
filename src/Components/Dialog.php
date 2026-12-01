@@ -9,6 +9,7 @@ use Juaniquillo\BackendComponents\MainBackendComponent;
 use Juaniquillo\BackendDesignSystem\Concerns\HasSections;
 use Juaniquillo\BackendDesignSystem\Concerns\IsDesignComponent;
 use Juaniquillo\BackendDesignSystem\Contracts\DesignComponent;
+use Juaniquillo\BackendDesignSystem\Theme\HeadingLevel;
 use Juaniquillo\BaseBackendComponent\Contracts\BackendComponent;
 
 final class Dialog implements DesignComponent
@@ -22,7 +23,7 @@ final class Dialog implements DesignComponent
 
     private string|DesignComponent|BackendComponent|null $footer = null;
 
-    private int $titleLevel = 2;
+    private HeadingLevel $titleLevel = HeadingLevel::H2;
 
     private bool $open = false;
 
@@ -53,9 +54,11 @@ final class Dialog implements DesignComponent
      * The heading level of a string title, clamped to the six levels HTML
      * has. A dialog is an independent layer, so it starts at 2.
      */
-    public function titleLevel(int $level): static
+    public function titleLevel(HeadingLevel|int $level): static
     {
-        $this->titleLevel = max(1, min(6, $level));
+        $this->titleLevel = $level instanceof HeadingLevel
+            ? $level
+            : $this->levelFromInt($level);
 
         return $this;
     }
@@ -99,7 +102,7 @@ final class Dialog implements DesignComponent
         }
 
         if ($footer !== null) {
-            $contents[] = $this->section($footer, 'foot');
+            $contents[] = $this->section($footer, 'footer');
         }
 
         $dialog = $this->makeComponent(ComponentEnum::DIALOG)
@@ -126,19 +129,30 @@ final class Dialog implements DesignComponent
     private function heading(string $text): BackendComponent
     {
         $enum = match ($this->titleLevel) {
-            1 => ComponentEnum::H1,
-            3 => ComponentEnum::H3,
-            4 => ComponentEnum::H4,
-            5 => ComponentEnum::H5,
-            6 => ComponentEnum::H6,
+            HeadingLevel::H1 => ComponentEnum::H1,
+            HeadingLevel::H3 => ComponentEnum::H3,
+            HeadingLevel::H4 => ComponentEnum::H4,
+            HeadingLevel::H5 => ComponentEnum::H5,
+            HeadingLevel::H6 => ComponentEnum::H6,
             default => ComponentEnum::H2,
         };
 
         return $this->makeComponent($enum)
             ->setThemeManager($this->design->themeManager)
             ->setContent($text)
-            ->setTheme('dialog', 'title')
-            ->setTheme('text', 'lg');
+            ->setTheme('dialog', 'title');
+    }
+
+    private function levelFromInt(int $level): HeadingLevel
+    {
+        return match (max(1, min(6, $level))) {
+            1 => HeadingLevel::H1,
+            3 => HeadingLevel::H3,
+            4 => HeadingLevel::H4,
+            5 => HeadingLevel::H5,
+            6 => HeadingLevel::H6,
+            default => HeadingLevel::H2,
+        };
     }
 
     private function section(string|BackendComponent $content, string $variant): BackendComponent

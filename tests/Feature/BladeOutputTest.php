@@ -422,7 +422,7 @@ dataset('component states', [
     ],
     'custom tabs aria label' => [
         fn (Design $design) => Tabs::make($design)
-            ->label('Account sections')
+            ->ariaLabel('Account sections')
             ->items([['label' => 'Profile', 'href' => '/profile']]),
         ['aria-label="Account sections"'],
     ],

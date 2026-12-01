@@ -7,6 +7,11 @@ use Juaniquillo\BackendDesignSystem\Theme\Size;
 use Juaniquillo\BackendDesignSystem\Theme\State;
 use Juaniquillo\BackendDesignSystem\Theme\ThemeVariants;
 
+it('uses bare size values and prefixes them for component themes', function () {
+    expect(Size::Sm->value)->toBe('sm')
+        ->and(ThemeVariants::make()->size(Size::Sm)->all())->toBe(['size.sm']);
+});
+
 it('builds look, size and state variants', function () {
     expect(ThemeVariants::make()
         ->look(ButtonVariant::Primary)

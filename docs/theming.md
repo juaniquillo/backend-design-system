@@ -178,14 +178,14 @@ package-owned.
 
 ## Theme files
 
-A theme file returns an array of Tailwind classes. Keys are the string values of the
-public enums, plus utility keys used by the components.
+A theme file returns an array of Tailwind classes. Keys are the theme keys the components
+use: the string values of most public enums, the prefixed `size.*` and `state.*` keys,
+plus structural keys such as `container` and `label`.
 
 ```php
 <?php
 
 use Juaniquillo\BackendDesignSystem\Theme\ButtonVariant;
-use Juaniquillo\BackendDesignSystem\Theme\Size;
 use Juaniquillo\BackendDesignSystem\Theme\State;
 
 return [
@@ -195,28 +195,33 @@ return [
     ButtonVariant::Danger->value => 'bg-red-700 text-white hover:bg-red-800',
     ButtonVariant::Ghost->value => 'text-black hover:bg-zinc-100',
 
-    Size::Sm->value => 'px-2 py-1 text-xs',
-    Size::Md->value => 'px-3 py-2 text-sm',
-    Size::Lg->value => 'px-4 py-2 text-base',
+    'size.sm' => 'px-2 py-1 text-xs',
+    'size.md' => 'px-3 py-2 text-sm',
+    'size.lg' => 'px-4 py-2 text-base',
 
     State::Disabled->value => 'opacity-50 cursor-not-allowed',
     State::Loading->value => 'opacity-75 cursor-wait',
 ];
 ```
 
+Component variants use prefixed keys (`size.sm`, `state.disabled`). Shared scales keep
+the bare tokens: `Size::Sm->value` is `sm`, and the `text` and `space` files key on
+`xs`, `sm`, `md` and `lg` directly. Components add the prefix where the theme file
+needs it.
+
 A design folder must provide:
 
 | File | Required keys |
 |---|---|
 | `accordion` | `container`, `summary`, `content` |
-| `alert` | `info`, `success`, `warning`, `danger` |
+| `alert` | `info`, `success`, `warning`, `danger`, `title`, `body` |
 | `badge` | `default`, `success`, `info`, `warning`, `danger` |
 | `breadcrumb` | `container`, `list`, `item`, `link`, `state.current`, `separator` |
 | `button` | `default`, `primary`, `secondary`, `danger`, `ghost`, `size.sm`, `size.md`, `size.lg`, `state.disabled`, `state.loading` |
-| `card` | `container`, `title`, `body`, `foot` |
+| `card` | `container`, `title`, `body`, `footer` |
 | `checkbox` | `container`, `box`, `label` |
 | `choice-group` | `container`, `legend`, `choices`, `error` |
-| `dialog` | `container`, `title`, `body`, `foot` |
+| `dialog` | `container`, `title`, `body`, `footer` |
 | `divider` | `default` |
 | `field` | `container`, `error` |
 | `form` | `container`, `actions` |
@@ -229,7 +234,7 @@ A design folder must provide:
 | `select` | `default`, `state.disabled` |
 | `stack` | `container` |
 | `stat` | `container`, `head`, `value`, `value-sm`, `value-lg`, `label`, `delta`, `delta-up`, `delta-down`, `delta-flat`, `screen-reader` |
-| `table` | `container`, `table`, `caption`, `head`, `header`, `body`, `row`, `cell`, `foot`, `empty` |
+| `table` | `container`, `table`, `caption`, `head`, `header`, `body`, `row`, `cell`, `footer`, `empty` |
 | `tabs` | `container`, `list`, `item`, `link`, `state.current` |
 | `textarea` | `default`, `state.disabled` |
 | `radius` | `none`, `sm`, `md`, `full` |

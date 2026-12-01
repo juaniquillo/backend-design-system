@@ -18,7 +18,7 @@ final class Tabs implements DesignComponent
     /** @var array<int, array{label: string|DesignComponent|BackendComponent, href?: string|null, current?: bool, attributes?: array<string, int|string|null>}> */
     private array $items = [];
 
-    private string $label = 'Tabs';
+    private string $ariaLabel = 'Tabs';
 
     /**
      * @param  array<int, array{label: string|DesignComponent|BackendComponent, href?: string|null, current?: bool, attributes?: array<string, int|string|null>}>  $items
@@ -30,9 +30,9 @@ final class Tabs implements DesignComponent
         return $this;
     }
 
-    public function label(string $label): static
+    public function ariaLabel(string $ariaLabel): static
     {
-        $this->label = $label;
+        $this->ariaLabel = $ariaLabel;
 
         return $this;
     }
@@ -77,7 +77,7 @@ final class Tabs implements DesignComponent
             ->setContents([$list])
             ->setTheme('tabs', 'container')
             ->setAttribute('role', 'navigation')
-            ->setAttribute('aria-label', $this->label)
+            ->setAttribute('aria-label', $this->ariaLabel)
             ->setAttributes($this->attributes);
     }
 }

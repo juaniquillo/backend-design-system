@@ -23,9 +23,9 @@ final class Stat implements DesignComponent
 {
     use IsDesignComponent;
 
-    private string $label = '';
+    private string|DesignComponent|BackendComponent $label = '';
 
-    private string $value = '';
+    private string|DesignComponent|BackendComponent $value = '';
 
     private ?string $delta = null;
 
@@ -33,14 +33,14 @@ final class Stat implements DesignComponent
 
     private Size $size = Size::Md;
 
-    public function label(string $label): static
+    public function label(string|DesignComponent|BackendComponent $label): static
     {
         $this->label = $label;
 
         return $this;
     }
 
-    public function value(string $value): static
+    public function value(string|DesignComponent|BackendComponent $value): static
     {
         $this->value = $value;
 
@@ -67,7 +67,7 @@ final class Stat implements DesignComponent
         $contents = [
             Element::make('dt', $this->design->themeManager)
                 ->setTheme('stat', 'label')
-                ->setContent($this->label),
+                ->setContent($this->unwrap($this->label)),
         ];
 
         $head = Element::make('dd', $this->design->themeManager)
@@ -75,7 +75,7 @@ final class Stat implements DesignComponent
             ->setContent(
                 Element::make('span', $this->design->themeManager)
                     ->setTheme('stat', $this->valueKey())
-                    ->setContent($this->value),
+                    ->setContent($this->unwrap($this->value)),
             );
 
         if ($this->delta !== null) {

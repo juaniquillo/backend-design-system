@@ -16,7 +16,7 @@ it('lays every card out as a stretched column', function (string $key) {
         ->toContain('h-full')
         ->toContain('flex-col')
         ->and($manager->processTheme('card', 'body'))->toContain('my-auto')
-        ->and($manager->processTheme('card', 'foot'))->toContain('mt-auto');
+        ->and($manager->processTheme('card', 'footer'))->toContain('mt-auto');
 })->with(['base', 'base-dark', 'base-dual']);
 
 it('renders the card layout classes', function () {

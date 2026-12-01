@@ -93,7 +93,6 @@ final class Form implements DesignComponent
             $contents[] = $this->makeComponent(ComponentEnum::DIV)
                 ->setThemeManager($this->design->themeManager)
                 ->setTheme('form', 'actions')
-                ->setTheme('space', 'sm')
                 ->setContent(
                     $this->actions instanceof DesignComponent
                         ? $this->actions->component()
@@ -104,7 +103,6 @@ final class Form implements DesignComponent
         $form = $this->makeComponent(ComponentEnum::FORM)
             ->setThemeManager($this->design->themeManager)
             ->setTheme('form', 'container')
-            ->setTheme('space', 'md')
             ->setSetting('disable_csrf', ! $this->csrf)
             ->setSetting('disable_method_input', ! $this->methodInput)
             ->setAttribute('method', strtoupper($this->method))
