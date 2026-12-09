@@ -134,7 +134,7 @@ dataset('theme keys', [
     'table' => ['table', ['container', 'table', 'caption', 'head', 'header', 'body', 'row', 'cell', 'footer', 'empty']],
     'tabs' => ['tabs', ['container', 'list', 'item', 'link', State::Current->value]],
     'textarea' => ['textarea', [Look::Default->value, State::Disabled->value]],
-    'radius' => ['radius', ['none', 'sm', 'md', 'full']],
+    'radius' => ['radius', ['none', 'sm', 'md', 'lg', 'full']],
     'space' => ['space', ['xs', 'sm', 'md', 'lg']],
     'text' => ['text', ['xs', 'sm', 'md', 'lg']],
 ]);

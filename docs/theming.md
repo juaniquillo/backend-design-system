@@ -237,7 +237,7 @@ A design folder must provide:
 | `table` | `container`, `table`, `caption`, `head`, `header`, `body`, `row`, `cell`, `footer`, `empty` |
 | `tabs` | `container`, `list`, `item`, `link`, `state.current` |
 | `textarea` | `default`, `state.disabled` |
-| `radius` | `none`, `sm`, `md`, `full` |
+| `radius` | `none`, `sm`, `md`, `lg`, `full` |
 | `space` | `xs`, `sm`, `md`, `lg` |
 | `text` | `xs`, `sm`, `md`, `lg` |
 
@@ -349,8 +349,7 @@ What it checks:
 
 The reference defaults to `base-dual` when it is configured. Without a reference the
 completeness checks are skipped and the command says so. Empty variant values are
-allowed: a design can deliberately render no classes for a variant, as the bundled
-`radius` files do.
+allowed: a design can deliberately render no classes for a variant.
 
 The dark-pair check is a heuristic. It reads Tailwind colour utilities (`bg-`, `text-`,
 `border-`, `ring-`, `divide-`, `from-`, `via-`, `to-`, `placeholder-`, `fill-`,

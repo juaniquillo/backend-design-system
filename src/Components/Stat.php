@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Juaniquillo\BackendDesignSystem\Components;
 
 use Juaniquillo\BackendDesignSystem\Components\Individual\Element;
-use Juaniquillo\BackendDesignSystem\Concerns\IsDesignComponent;
+use Juaniquillo\BackendDesignSystem\Concerns\IsElementComponent;
 use Juaniquillo\BackendDesignSystem\Contracts\DesignComponent;
 use Juaniquillo\BackendDesignSystem\Theme\Size;
 use Juaniquillo\BackendDesignSystem\Theme\Trend;
@@ -21,7 +21,7 @@ use Juaniquillo\BaseBackendComponent\Contracts\BackendComponent;
  */
 final class Stat implements DesignComponent
 {
-    use IsDesignComponent;
+    use IsElementComponent;
 
     private string|DesignComponent|BackendComponent $label = '';
 

@@ -81,10 +81,10 @@ Every component has `make(?Design $design = null)` and `attributes(array $attrib
 | `Badge` | `label()`, `variant(BadgeVariant)` |
 | `Breadcrumb` | `items(array)`, `separator(string)` |
 | `Button` | `label()`, `variant(ButtonVariant)`, `size(Size)`, `type(string)`, `disabled(bool)`, `loading(bool)` |
-| `Card` | `title()`, `body()`, `footer()`, `titleLevel(int\|HeadingLevel)`, `titleAttributes(array)`, `bodyAttributes(array)`, `footerAttributes(array)` |
+| `Card` | `title()`, `body()`, `footer()`, `getTitle()`, `getBody()`, `getFooter()`, `titleLevel(int\|HeadingLevel)` |
 | `Checkbox` | `name()`, `value()`, `label()`, `checked(bool)`, `disabled(bool)`, `required(bool)` |
 | `ChoiceGroup` | `legend(string)`, `choices(array)`, `error()`, `id(?string)` |
-| `Dialog` | `title()`, `body()`, `footer()`, `titleLevel(int\|HeadingLevel)`, `open(bool)`, `id(?string)`, `titleAttributes(array)`, `bodyAttributes(array)`, `footerAttributes(array)` |
+| `Dialog` | `title()`, `body()`, `footer()`, `getTitle()`, `getBody()`, `getFooter()`, `titleLevel(int\|HeadingLevel)`, `open(bool)`, `id(?string)` |
 | `Divider` | attributes only |
 | `Field` | `label()`, `input()`, `error()`, `id()`, `required(bool)` |
 | `Form` | `action()`, `method()`, `fields(array)`, `actions()`, `csrf(bool)`, `methodInput(bool)` |
@@ -200,22 +200,28 @@ footer baseline. If the application publishes or copies a design, add
 `flex h-full flex-col` to `card.container`, `my-auto` to `card.body` and `mt-auto` to
 `card.footer` to match.
 
-### Section attributes
+### Sections are backend components
 
-`attributes()` styles the card container. To style one card's title, body or footer
-without changing the shared `card` theme, use the section hooks:
+`attributes()` styles the card container. To style or extend one card's title, body or
+footer without changing the shared `card` theme, use the section getters:
 
 ```php
-Card::make()
+$card = Card::make()
     ->title('Revenue')
     ->body($chart)
-    ->bodyAttributes(['class' => 'text-center', 'x-show' => 'expanded'])
-    ->footerAttributes(['data-foot' => 'revenue']);
+    ->footer('Updated hourly');
+
+$card->getBody()
+    ->setAttribute('class', 'text-center')
+    ->setAttribute('x-show', 'expanded');
+
+$card->getFooter()->setTheme('card', 'body', overwrite: true);
 ```
 
-`titleAttributes()` lands on the heading element for a string title and on the title
-section for a component title. Each hook merges across calls; `class` combines with the
-section's theme classes. `Dialog` has the same three hooks.
+`getTitle()` returns the heading for a string title and the title section for a
+component title. `getBody()` and `getFooter()` always return the same instance. The
+sugar methods replace content; `setContent()` on a getter appends. Empty sections are
+not rendered. Call `title()` before styling `getTitle()`. `Dialog` has the same getters.
 
 ### Stats
 
@@ -398,8 +404,8 @@ Button::make()
     ->attributes(['wire:click' => 'save', 'data-test' => 'save-button']);
 ```
 
-Use `attributes()` only for HTML or Livewire behaviour. Styling belongs in themes or in
-the section hooks. The merge contract is stable:
+Use `attributes()` only for HTML or Livewire behaviour. Styling belongs in themes or on
+the section getters. The merge contract is stable:
 
 - theme classes and passed classes combine, with yours first;
 - calling `attributes()` twice merges the arrays, and the later value wins per key;
@@ -627,7 +633,7 @@ Required files and keys:
 | `table` | `container`, `table`, `caption`, `head`, `header`, `body`, `row`, `cell`, `footer`, `empty` |
 | `tabs` | `container`, `list`, `item`, `link`, `state.current` |
 | `textarea` | `default`, `state.disabled` |
-| `radius` | `none`, `sm`, `md`, `full` |
+| `radius` | `none`, `sm`, `md`, `lg`, `full` |
 | `space` | `xs`, `sm`, `md`, `lg` |
 | `text` | `xs`, `sm`, `md`, `lg` |
 
@@ -739,7 +745,7 @@ bag automatically.
 - Putting per-item `attributes()` on the `Tabs`/`Breadcrumb` container instead of the item.
 - Passing a design component directly in a `CellBag`; call `->component()` first.
 - Styling one card by editing the shared `card` theme instead of using
-  `bodyAttributes()` or `footerAttributes()`.
+  `getBody()` or `getFooter()`.
 - Skipping `design-system:lint` after changing an application theme.
 
 ## Verification

@@ -19,29 +19,46 @@ final class Card implements DesignComponent
 
     private string|DesignComponent|BackendComponent|null $title = null;
 
-    private string|DesignComponent|BackendComponent|null $body = null;
-
-    private string|DesignComponent|BackendComponent|null $footer = null;
+    private ?MainBackendComponent $titleElement = null;
 
     private HeadingLevel $titleLevel = HeadingLevel::H3;
 
     public function title(string|DesignComponent|BackendComponent $title): static
     {
         $this->title = $title;
+        $this->titleElement = $this->buildTitle($title);
 
         return $this;
     }
 
+    /**
+     * The element that carries the title: the generated heading for a string
+     * title, the title section for a component title. Call title() first,
+     * then style the returned component.
+     */
+    public function getTitle(): ?MainBackendComponent
+    {
+        if ($this->title === null) {
+            return null;
+        }
+
+        return $this->titleElement ??= $this->buildTitle($this->title);
+    }
+
     public function body(string|DesignComponent|BackendComponent $body): static
     {
-        $this->body = $body;
+        $this->getBody()
+            ->unsetContent()
+            ->setContent($this->unwrap($body));
 
         return $this;
     }
 
     public function footer(string|DesignComponent|BackendComponent $footer): static
     {
-        $this->footer = $footer;
+        $this->getFooter()
+            ->unsetContent()
+            ->setContent($this->unwrap($footer));
 
         return $this;
     }
@@ -56,32 +73,33 @@ final class Card implements DesignComponent
             ? $level
             : $this->levelFromInt($level);
 
+        if (is_string($this->title) && $this->titleElement instanceof MainBackendComponent) {
+            $this->titleElement = $this->rebuildHeading($this->title, $this->titleElement);
+        }
+
         return $this;
     }
 
     protected function build(): MainBackendComponent
     {
-        $title = $this->title === null ? null : $this->unwrap($this->title);
-        $body = $this->body === null ? null : $this->unwrap($this->body);
-        $footer = $this->footer === null ? null : $this->unwrap($this->footer);
-
         $contents = [];
 
-        if ($title !== null) {
-            // A string title is a heading, so cards take part in the
-            // document outline. A component title keeps the card's title
-            // chrome and brings whatever it built.
-            $contents[] = $title instanceof BackendComponent
-                ? $this->section($title, 'title')
-                : $this->heading($title)->setAttributes($this->sectionAttributes('title'));
+        $title = $this->getTitle();
+
+        if ($title instanceof MainBackendComponent) {
+            $contents[] = $title;
         }
 
-        if ($body !== null) {
-            $contents[] = $this->section($body, 'body');
+        $body = $this->getBody();
+
+        if ($body->getContents() !== []) {
+            $contents[] = $body;
         }
 
-        if ($footer !== null) {
-            $contents[] = $this->section($footer, 'footer');
+        $footer = $this->getFooter();
+
+        if ($footer->getContents() !== []) {
+            $contents[] = $footer;
         }
 
         return $this->makeComponent(ComponentEnum::DIV)
@@ -92,7 +110,23 @@ final class Card implements DesignComponent
             ->setAttributes($this->attributes);
     }
 
-    private function heading(string $text): BackendComponent
+    protected function sectionElement(string $name): MainBackendComponent
+    {
+        return $this->makeComponent(ComponentEnum::DIV)
+            ->setThemeManager($this->design->themeManager)
+            ->setTheme('card', $name);
+    }
+
+    private function buildTitle(string|DesignComponent|BackendComponent $title): MainBackendComponent
+    {
+        $content = $this->unwrap($title);
+
+        return $content instanceof BackendComponent
+            ? $this->sectionElement('title')->setContent($content)
+            : $this->heading($content);
+    }
+
+    private function heading(string $text): MainBackendComponent
     {
         $enum = match ($this->titleLevel) {
             HeadingLevel::H1 => ComponentEnum::H1,
@@ -109,6 +143,17 @@ final class Card implements DesignComponent
             ->setTheme('card', 'title');
     }
 
+    private function rebuildHeading(string $text, MainBackendComponent $old): MainBackendComponent
+    {
+        $heading = $this->heading($text);
+
+        $heading->setAttributes($old->getAttributes());
+        $heading->setThemes($old->getThemes());
+        $heading->unsetContent()->setContents($old->getContents());
+
+        return $heading;
+    }
+
     private function levelFromInt(int $level): HeadingLevel
     {
         return match (max(1, min(6, $level))) {
@@ -119,19 +164,5 @@ final class Card implements DesignComponent
             6 => HeadingLevel::H6,
             default => HeadingLevel::H3,
         };
-    }
-
-    /**
-     * Card sections are containers, not content: their theme key applies
-     * whether the caller passed text or a component, so padding and the
-     * separating rules survive a component placed inside them.
-     */
-    private function section(string|BackendComponent $content, string $variant): BackendComponent
-    {
-        return $this->makeComponent(ComponentEnum::DIV)
-            ->setThemeManager($this->design->themeManager)
-            ->setContent($content)
-            ->setTheme('card', $variant)
-            ->setAttributes($this->sectionAttributes($variant));
     }
 }

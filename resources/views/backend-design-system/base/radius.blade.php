@@ -1,10 +1,10 @@
 <?php
 
-// Base design: everything stays square. Polished designs assign real
-// radii to these same keys without touching any component.
+// Base design: a small radius scale, light only.
 return [
-    'none' => '',
-    'sm' => '',
-    'md' => '',
-    'full' => '',
+    'none' => 'rounded-none',
+    'sm' => 'rounded-sm',
+    'md' => 'rounded-md',
+    'lg' => 'rounded-lg',
+    'full' => 'rounded-full',
 ];

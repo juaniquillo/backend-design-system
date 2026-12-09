@@ -4,71 +4,34 @@ declare(strict_types=1);
 
 namespace Juaniquillo\BackendDesignSystem\Concerns;
 
-use InvalidArgumentException;
+use Juaniquillo\BackendComponents\MainBackendComponent;
 
 /**
- * Per-section attribute hooks for components built from a title, a body and a
- * footer.
+ * Cached body and footer sections for components built from named parts.
  *
- * `attributes()` stays the hook for the container. These arrays only reach
- * the section they name, which keeps one card's body from changing every
- * card through the shared card theme. Each array merges with itself across
- * calls, the same way `attributes()` does.
+ * A getter creates its element once and returns the same instance every
+ * time, so attributes and themes set before rendering survive the build.
+ * build() only renders a section that has content.
  */
 trait HasSections
 {
-    /** @var array<string, int|string> */
-    private array $titleAttributes = [];
+    /** @var array<string, MainBackendComponent> */
+    private array $sections = [];
 
-    /** @var array<string, int|string> */
-    private array $bodyAttributes = [];
-
-    /** @var array<string, int|string> */
-    private array $footerAttributes = [];
-
-    /**
-     * Attributes for the title. A string title puts them on the heading
-     * element; a component title puts them on the title section.
-     *
-     * @param  array<string, int|string>  $attributes
-     */
-    public function titleAttributes(array $attributes): static
+    public function getBody(): MainBackendComponent
     {
-        $this->titleAttributes = [...$this->titleAttributes, ...$attributes];
-
-        return $this;
+        return $this->section('body');
     }
 
-    /**
-     * @param  array<string, int|string>  $attributes
-     */
-    public function bodyAttributes(array $attributes): static
+    public function getFooter(): MainBackendComponent
     {
-        $this->bodyAttributes = [...$this->bodyAttributes, ...$attributes];
-
-        return $this;
+        return $this->section('footer');
     }
 
-    /**
-     * @param  array<string, int|string>  $attributes
-     */
-    public function footerAttributes(array $attributes): static
+    protected function section(string $name): MainBackendComponent
     {
-        $this->footerAttributes = [...$this->footerAttributes, ...$attributes];
-
-        return $this;
+        return $this->sections[$name] ??= $this->sectionElement($name);
     }
 
-    /**
-     * @return array<string, int|string>
-     */
-    protected function sectionAttributes(string $section): array
-    {
-        return match ($section) {
-            'title' => $this->titleAttributes,
-            'body' => $this->bodyAttributes,
-            'footer' => $this->footerAttributes,
-            default => throw new InvalidArgumentException("Unknown section '{$section}'."),
-        };
-    }
+    abstract protected function sectionElement(string $name): MainBackendComponent;
 }
