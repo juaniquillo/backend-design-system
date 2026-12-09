@@ -101,7 +101,7 @@ it('styles form gaps from the form theme', function () {
 it('takes the card title size from the card theme', function () {
     $html = Card::make()->title('Billing')->toHtml();
 
-    $title = Markup::tagWith($html, 'class="px-4 py-2 font-bold text-lg border-b border-zinc-300"');
+    $title = Markup::tag($html, 'h3');
 
-    expect(str_starts_with($title, '<h3'))->toBeTrue();
+    expect($title)->toContain('px-4', 'py-2', 'text-lg', 'font-bold');
 });

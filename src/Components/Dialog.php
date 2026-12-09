@@ -85,7 +85,8 @@ final class Dialog implements DesignComponent
             ->setThemeManager($this->design->themeManager)
             ->setContents($contents)
             ->setTheme('dialog', 'container')
-            ->setTheme('radius', 'md');
+            ->setTheme('radius', 'md')
+            ->setTheme('shadow', 'lg');
 
         if ($this->id !== null) {
             $dialog->setAttribute('id', $this->id);
@@ -124,6 +125,7 @@ final class Dialog implements DesignComponent
         return $this->makeComponent($enum)
             ->setThemeManager($this->design->themeManager)
             ->setContent($text)
-            ->setTheme('dialog', 'title');
+            ->setTheme('dialog', 'title')
+            ->setTheme('weight', 'bold');
     }
 }

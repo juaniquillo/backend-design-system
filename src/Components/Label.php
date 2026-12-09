@@ -37,7 +37,8 @@ final class Label implements DesignComponent
         $label = $this->makeComponent(ComponentEnum::LABEL)
             ->setThemeManager($this->design->themeManager)
             ->setContent($this->text)
-            ->setTheme('label', Look::Default->value);
+            ->setTheme('label', Look::Default->value)
+            ->setTheme('weight', 'medium');
 
         if ($this->for !== null) {
             $label->setAttribute('for', $this->for);

@@ -41,6 +41,7 @@ final class Badge implements DesignComponent
             ->setContent($this->unwrap($this->label))
             ->setTheme('badge', ThemeVariants::make()->look($this->variant)->all())
             ->setTheme('radius', 'sm')
+            ->setTheme('weight', 'medium')
             ->setAttributes($this->attributes);
     }
 }

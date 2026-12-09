@@ -634,8 +634,10 @@ Required files and keys:
 | `tabs` | `container`, `list`, `item`, `link`, `state.current` |
 | `textarea` | `default`, `state.disabled` |
 | `radius` | `none`, `sm`, `md`, `lg`, `full` |
+| `shadow` | `none`, `sm`, `md`, `lg`, `xl` |
 | `space` | `xs`, `sm`, `md`, `lg` |
 | `text` | `xs`, `sm`, `md`, `lg` |
+| `weight` | `normal`, `medium`, `semibold`, `bold` |
 
 A missing file or key throws when the component renders. Fix the theme, not the
 component.

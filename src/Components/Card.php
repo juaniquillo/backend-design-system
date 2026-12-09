@@ -64,6 +64,7 @@ final class Card implements DesignComponent
             ->setContents($contents)
             ->setTheme('card', 'container')
             ->setTheme('radius', 'md')
+            ->setTheme('shadow', 'sm')
             ->setAttributes($this->attributes);
     }
 
@@ -89,6 +90,7 @@ final class Card implements DesignComponent
         return $this->makeComponent($enum)
             ->setThemeManager($this->design->themeManager)
             ->setContent($text)
-            ->setTheme('card', 'title');
+            ->setTheme('card', 'title')
+            ->setTheme('weight', 'bold');
     }
 }

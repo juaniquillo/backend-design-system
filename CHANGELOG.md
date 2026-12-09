@@ -18,10 +18,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `title()` / `body()` / `footer()` stay as content sugar and replace the section content.
 - Sections render only when they have content, so fetching a getter to style it does not add an empty element.
 - `titleLevel()` rebuilds an existing string title and keeps its attributes and themes.
+- `weight` and `shadow` design tokens. `weight` replaces inline font weights in headings, labels, badges, stats and card/dialog titles. `shadow` gives cards and dialogs portable elevation, with `sm` on cards and `lg` on dialogs.
 
 ### Changed (visual)
 
 - All three designs now ship a real radius scale: `none` is `rounded-none`, `sm` is `rounded-sm`, `md` is `rounded-md`, `lg` is `rounded-lg` and `full` is `rounded-full`. Buttons, cards, badges and inputs in `base` and `base-dark` are rounded now instead of square. Application designs need the `lg` key added to their `radius` file.
+- `base-dark` and `base-dual` now elevate cards with `shadow-sm` and dialogs with `shadow-lg`. `base` stays flat and maps the whole shadow scale to `shadow-none`. Application designs need `weight.blade.php` and `shadow.blade.php`; copy them from a bundled design and adjust the values.
 
 ## [v0.6.0] - 2026-11-30
 

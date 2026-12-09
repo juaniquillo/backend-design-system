@@ -52,7 +52,16 @@ final class Heading implements DesignComponent
             ->setThemeManager($this->design->themeManager)
             ->setContent($this->text)
             ->setTheme('heading', $this->level->value)
+            ->setTheme('weight', $this->weightKey())
             ->setAttributes($this->attributes);
+    }
+
+    private function weightKey(): string
+    {
+        return match ($this->level) {
+            HeadingLevel::H1, HeadingLevel::H2, HeadingLevel::H3, HeadingLevel::H4 => 'bold',
+            HeadingLevel::H5, HeadingLevel::H6 => 'semibold',
+        };
     }
 
     private function levelFromInt(int $level): HeadingLevel
