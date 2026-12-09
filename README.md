@@ -31,9 +31,10 @@ echo Button::make()->label('Save')->variant(ButtonVariant::Primary);
 - **No baseline JavaScript.** Every component is server-rendered HTML.
 - **Tailwind friendly.** Published themes live under `resources/views`, so Tailwind's
   default scan finds their classes without an `@source` line.
-- **Style one element at a time.** `attributes()` reaches the primary element; `Card` and
-  `Dialog` also expose title, body and footer hooks, so one card can change without
-  touching the shared theme.
+- **Sections are backend components.** `attributes()` reaches the primary element;
+  `Card` and `Dialog` expose `getTitle()`, `getBody()` and `getFooter()`, so a single
+  card can take attributes, content or a theme override without changing the shared
+  theme.
 - **Lintable themes.** `php artisan design-system:lint` checks every design for missing
   files, missing variants and colour utilities without a dark counterpart.
 

@@ -1,9 +1,10 @@
 <?php
 
-// Base dark: the same square corners. Radius stays identical to base.
+// Base dark: a small radius scale, dark surfaces.
 return [
-    'none' => '',
-    'sm' => '',
-    'md' => '',
-    'full' => '',
+    'none' => 'rounded-none',
+    'sm' => 'rounded-sm',
+    'md' => 'rounded-md',
+    'lg' => 'rounded-lg',
+    'full' => 'rounded-full',
 ];

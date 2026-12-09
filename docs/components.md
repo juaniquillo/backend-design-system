@@ -10,7 +10,7 @@ Livewire attributes through `attributes(array $attributes)`.
 - [Component reference](#component-reference)
 - [Variants and sizes](#variants-and-sizes)
 - [Cards and composition](#cards-and-composition)
-- [Section attributes](#section-attributes)
+- [Sections are backend components](#sections-are-backend-components)
 - [Stats](#stats)
 - [Forms and fields](#forms-and-fields)
 - [Alerts](#alerts)
@@ -33,10 +33,10 @@ Livewire attributes through `attributes(array $attributes)`.
 | `Badge` | `label()`, `variant(BadgeVariant)` |
 | `Breadcrumb` | `items(array)`, `separator(string)` |
 | `Button` | `label()`, `variant(ButtonVariant)`, `size(Size)`, `type(string)`, `disabled(bool)`, `loading(bool)` |
-| `Card` | `title()`, `body()`, `footer()`, `titleLevel(int\|HeadingLevel)`, `titleAttributes(array)`, `bodyAttributes(array)`, `footerAttributes(array)` |
+| `Card` | `title()`, `body()`, `footer()`, `getTitle()`, `getBody()`, `getFooter()`, `titleLevel(int\|HeadingLevel)` |
 | `Checkbox` | `name()`, `value()`, `label()`, `checked(bool)`, `disabled(bool)`, `required(bool)` |
 | `ChoiceGroup` | `legend(string)`, `choices(array)`, `error()`, `id(?string)` |
-| `Dialog` | `title()`, `body()`, `footer()`, `titleLevel(int\|HeadingLevel)`, `open(bool)`, `id(?string)`, `titleAttributes(array)`, `bodyAttributes(array)`, `footerAttributes(array)` |
+| `Dialog` | `title()`, `body()`, `footer()`, `getTitle()`, `getBody()`, `getFooter()`, `titleLevel(int\|HeadingLevel)`, `open(bool)`, `id(?string)` |
 | `Divider` | attributes only |
 | `Field` | `label()`, `input()`, `error()`, `id()`, `required(bool)` |
 | `Form` | `action()`, `method()`, `fields(array)`, `actions()`, `csrf(bool)`, `methodInput(bool)` |
@@ -109,31 +109,43 @@ The bundled designs lay the card out as a full-height column: the container is
 at the bottom with `mt-auto`. Cards sharing a grid row stretch to equal height and share
 a footer baseline. A card without free space renders as before.
 
-## Section attributes
+## Sections are backend components
 
-`Card` and `Dialog` build a title, a body and a footer. `attributes()` reaches the
-container only; the section hooks reach one section, so a single card can take a
-centred body or an Alpine binding without changing the shared card theme:
+`Card` and `Dialog` expose their sections as real backend components, so the full
+backend API is available on each part:
 
 ```php
 use Juaniquillo\BackendDesignSystem\Components\Card;
 
-echo Card::make()
+$card = Card::make()
     ->title('Revenue')
     ->body($chart)
-    ->footer('Updated hourly')
-    ->bodyAttributes(['class' => 'text-center', 'x-show' => 'expanded'])
-    ->footerAttributes(['data-foot' => 'revenue']);
+    ->footer('Updated hourly');
+
+$card->getBody()
+    ->setAttribute('class', 'text-center')
+    ->setAttribute('x-show', 'expanded');
+
+$card->getFooter()
+    ->setTheme('card', 'body', overwrite: true);
 ```
 
-- `titleAttributes()` puts the attributes on the heading element when the title is a
-  string, and on the title section when the title is a component.
-- `bodyAttributes()` and `footerAttributes()` put them on their section.
-- Each array merges with itself across calls; the last value wins per attribute.
-- `class` combines with the section's theme classes, the same way it does for
-  `attributes()`.
+- `getTitle()` returns the element that carries the title: the generated heading for a
+  string title, the title section for a component title. It returns `null` before a
+  title is set.
+- `getBody()` and `getFooter()` return their sections, and always return the same
+  instance before and after rendering.
+- `title()`, `body()` and `footer()` are content sugar: they replace the section
+  content. The getters return the live component, where `setContent()` appends.
+- A section renders only when it has content. Fetching `getFooter()` to style it does
+  not add an empty footer.
+- Call `title()` before styling `getTitle()`. `titleLevel()` rebuilds a string title
+  and keeps its attributes and themes.
+- Overrides use the backend API: `setTheme('card', 'body', overwrite: true)` replaces
+  the section's variant instead of merging.
 
-Dialog uses the same three hooks.
+Dialog uses the same getters. Its generated title id wins over a manual id so
+`aria-labelledby` stays valid.
 
 ## Stats
 
@@ -431,12 +443,12 @@ The contract is stable and applies to every component:
   theme's.
 - Calling `attributes()` twice merges the arrays; the later value wins for the same key.
 - Two `class` values do not concatenate across calls. Pass one `class` string per
-  element when you need several utilities, or put the second set on a section or item
-  hook.
+  element when you need several utilities, or put the second set on a section getter
+  or item hook.
 
-`attributes()` styles the primary element. For styling inside a component, use the
-section hooks on `Card`/`Dialog` and the item `attributes` on `Tabs`/`Breadcrumb`/`Table`
-rather than reaching for the container.
+`attributes()` styles the primary element. For styling inside a component, use
+`getBody()` / `getFooter()` / `getTitle()` on `Card`/`Dialog` and the item `attributes`
+on `Tabs`/`Breadcrumb`/`Table` rather than reaching for the container.
 
 ## Accessibility
 

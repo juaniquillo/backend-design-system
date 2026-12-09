@@ -205,9 +205,9 @@ return [
 ```
 
 Component variants use prefixed keys (`size.sm`, `state.disabled`). Shared scales keep
-the bare tokens: `Size::Sm->value` is `sm`, and the `text` and `space` files key on
-`xs`, `sm`, `md` and `lg` directly. Components add the prefix where the theme file
-needs it.
+the bare tokens: `Size::Sm->value` is `sm`, and the `text`, `space`, `radius`, `shadow`
+and `weight` files key on their bare tokens directly. Components add the prefix where
+the theme file needs it.
 
 A design folder must provide:
 
@@ -237,9 +237,11 @@ A design folder must provide:
 | `table` | `container`, `table`, `caption`, `head`, `header`, `body`, `row`, `cell`, `footer`, `empty` |
 | `tabs` | `container`, `list`, `item`, `link`, `state.current` |
 | `textarea` | `default`, `state.disabled` |
-| `radius` | `none`, `sm`, `md`, `full` |
+| `radius` | `none`, `sm`, `md`, `lg`, `full` |
+| `shadow` | `none`, `sm`, `md`, `lg`, `xl` |
 | `space` | `xs`, `sm`, `md`, `lg` |
 | `text` | `xs`, `sm`, `md`, `lg` |
+| `weight` | `normal`, `medium`, `semibold`, `bold` |
 
 A missing file or key throws, so a typo surfaces during rendering instead of producing an
 unstyled element.
@@ -349,8 +351,7 @@ What it checks:
 
 The reference defaults to `base-dual` when it is configured. Without a reference the
 completeness checks are skipped and the command says so. Empty variant values are
-allowed: a design can deliberately render no classes for a variant, as the bundled
-`radius` files do.
+allowed: a design can deliberately render no classes for a variant.
 
 The dark-pair check is a heuristic. It reads Tailwind colour utilities (`bg-`, `text-`,
 `border-`, `ring-`, `divide-`, `from-`, `via-`, `to-`, `placeholder-`, `fill-`,

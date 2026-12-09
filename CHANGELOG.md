@@ -5,6 +5,26 @@ All notable changes to `backend-design-system` will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [v0.7.0] - 2026-12-08
+
+### Changed (breaking)
+
+- `Card` and `Dialog` no longer expose `titleAttributes()`, `bodyAttributes()` or `footerAttributes()`. Their sections are backend components now: `getTitle()`, `getBody()` and `getFooter()` return the live element, so migration is `->bodyAttributes([...])` becomes `$card->getBody()->setAttributes([...])`. Overrides use `setTheme('card', 'body', overwrite: true)`, not a wrapper method.
+- `DesignComponent::component()` narrows to `MainBackendComponent` on normal components, so `$card->component()->setTheme(...)` works without an `instanceof` check. `Stat` keeps the interface return type through `IsElementComponent`, because its `<dl>` root is not a `MainBackendComponent`.
+
+### Added
+
+- `Card::getTitle()`, `Card::getBody()`, `Card::getFooter()`, with the same getters on `Dialog`. Getters return the same cached instance before and after rendering.
+- `title()` / `body()` / `footer()` stay as content sugar and replace the section content.
+- Sections render only when they have content, so fetching a getter to style it does not add an empty element.
+- `titleLevel()` rebuilds an existing string title and keeps its attributes and themes.
+- `weight` and `shadow` design tokens. `weight` replaces inline font weights in headings, labels, badges, stats and card/dialog titles. `shadow` gives cards and dialogs portable elevation, with `sm` on cards and `lg` on dialogs.
+
+### Changed (visual)
+
+- All three designs now ship a real radius scale: `none` is `rounded-none`, `sm` is `rounded-sm`, `md` is `rounded-md`, `lg` is `rounded-lg` and `full` is `rounded-full`. Buttons, cards, badges and inputs in `base` and `base-dark` are rounded now instead of square. Application designs need the `lg` key added to their `radius` file.
+- `base-dark` and `base-dual` now elevate cards with `shadow-sm` and dialogs with `shadow-lg`. `base` stays flat and maps the whole shadow scale to `shadow-none`. Application designs need `weight.blade.php` and `shadow.blade.php`; copy them from a bundled design and adjust the values.
+
 ## [v0.6.0] - 2026-11-30
 
 ### Changed (breaking)

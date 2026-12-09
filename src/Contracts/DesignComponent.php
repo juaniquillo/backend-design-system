@@ -14,9 +14,10 @@ use Juaniquillo\BaseBackendComponent\Contracts\BackendComponent;
  * A slot takes a string, any design component or any backend component,
  * so composition stays open: a design component is unwrapped to the
  * backend component it builds. Whatever the slots do not cover happens
- * on the returned component, which carries the attributes contract; the
+ * on the returned component, which carries the attributes contract; most
  * built-in components return a MainBackendComponent with the full package
- * API (attributes, themes, Livewire). Interaction attributes for the
+ * API (attributes, themes, Livewire), while Stat keeps the interface type
+ * because its root is a native list element. Interaction attributes for the
  * primary element go through attributes(), applied after structure and
  * themes so they merge instead of replacing.
  *

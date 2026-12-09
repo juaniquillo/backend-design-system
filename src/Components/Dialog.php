@@ -7,6 +7,7 @@ namespace Juaniquillo\BackendDesignSystem\Components;
 use Juaniquillo\BackendComponents\Enums\ComponentEnum;
 use Juaniquillo\BackendComponents\MainBackendComponent;
 use Juaniquillo\BackendDesignSystem\Concerns\HasSections;
+use Juaniquillo\BackendDesignSystem\Concerns\HasTitle;
 use Juaniquillo\BackendDesignSystem\Concerns\IsDesignComponent;
 use Juaniquillo\BackendDesignSystem\Contracts\DesignComponent;
 use Juaniquillo\BackendDesignSystem\Theme\HeadingLevel;
@@ -15,50 +16,27 @@ use Juaniquillo\BaseBackendComponent\Contracts\BackendComponent;
 final class Dialog implements DesignComponent
 {
     use HasSections;
+    use HasTitle;
     use IsDesignComponent;
-
-    private string|DesignComponent|BackendComponent|null $title = null;
-
-    private string|DesignComponent|BackendComponent|null $body = null;
-
-    private string|DesignComponent|BackendComponent|null $footer = null;
-
-    private HeadingLevel $titleLevel = HeadingLevel::H2;
 
     private bool $open = false;
 
     private ?string $id = null;
 
-    public function title(string|DesignComponent|BackendComponent $title): static
-    {
-        $this->title = $title;
-
-        return $this;
-    }
-
     public function body(string|DesignComponent|BackendComponent $body): static
     {
-        $this->body = $body;
+        $this->getBody()
+            ->unsetContent()
+            ->setContent($this->unwrap($body));
 
         return $this;
     }
 
     public function footer(string|DesignComponent|BackendComponent $footer): static
     {
-        $this->footer = $footer;
-
-        return $this;
-    }
-
-    /**
-     * The heading level of a string title, clamped to the six levels HTML
-     * has. A dialog is an independent layer, so it starts at 2.
-     */
-    public function titleLevel(HeadingLevel|int $level): static
-    {
-        $this->titleLevel = $level instanceof HeadingLevel
-            ? $level
-            : $this->levelFromInt($level);
+        $this->getFooter()
+            ->unsetContent()
+            ->setContent($this->unwrap($footer));
 
         return $this;
     }
@@ -79,42 +57,41 @@ final class Dialog implements DesignComponent
 
     protected function build(): MainBackendComponent
     {
-        $title = $this->title === null ? null : $this->unwrap($this->title);
-        $body = $this->body === null ? null : $this->unwrap($this->body);
-        $footer = $this->footer === null ? null : $this->unwrap($this->footer);
-
         $contents = [];
 
-        if ($title !== null) {
-            $titleSection = $title instanceof BackendComponent
-                ? $this->section($title, 'title')
-                : $this->heading($title)->setAttributes($this->sectionAttributes('title'));
+        $title = $this->getTitle();
 
+        if ($title instanceof MainBackendComponent) {
             if ($this->id !== null) {
-                $titleSection->setAttribute('id', $this->id.'-title');
+                $title->setAttribute('id', $this->id.'-title');
             }
 
-            $contents[] = $titleSection;
+            $contents[] = $title;
         }
 
-        if ($body !== null) {
-            $contents[] = $this->section($body, 'body');
+        $body = $this->getBody();
+
+        if ($body->getContents() !== []) {
+            $contents[] = $body;
         }
 
-        if ($footer !== null) {
-            $contents[] = $this->section($footer, 'footer');
+        $footer = $this->getFooter();
+
+        if ($footer->getContents() !== []) {
+            $contents[] = $footer;
         }
 
         $dialog = $this->makeComponent(ComponentEnum::DIALOG)
             ->setThemeManager($this->design->themeManager)
             ->setContents($contents)
             ->setTheme('dialog', 'container')
-            ->setTheme('radius', 'md');
+            ->setTheme('radius', 'md')
+            ->setTheme('shadow', 'lg');
 
         if ($this->id !== null) {
             $dialog->setAttribute('id', $this->id);
 
-            if ($title !== null) {
+            if ($title instanceof MainBackendComponent) {
                 $dialog->setAttribute('aria-labelledby', $this->id.'-title');
             }
         }
@@ -126,41 +103,29 @@ final class Dialog implements DesignComponent
         return $dialog->setAttributes($this->attributes);
     }
 
-    private function heading(string $text): BackendComponent
-    {
-        $enum = match ($this->titleLevel) {
-            HeadingLevel::H1 => ComponentEnum::H1,
-            HeadingLevel::H3 => ComponentEnum::H3,
-            HeadingLevel::H4 => ComponentEnum::H4,
-            HeadingLevel::H5 => ComponentEnum::H5,
-            HeadingLevel::H6 => ComponentEnum::H6,
-            default => ComponentEnum::H2,
-        };
-
-        return $this->makeComponent($enum)
-            ->setThemeManager($this->design->themeManager)
-            ->setContent($text)
-            ->setTheme('dialog', 'title');
-    }
-
-    private function levelFromInt(int $level): HeadingLevel
-    {
-        return match (max(1, min(6, $level))) {
-            1 => HeadingLevel::H1,
-            3 => HeadingLevel::H3,
-            4 => HeadingLevel::H4,
-            5 => HeadingLevel::H5,
-            6 => HeadingLevel::H6,
-            default => HeadingLevel::H2,
-        };
-    }
-
-    private function section(string|BackendComponent $content, string $variant): BackendComponent
+    protected function sectionElement(string $name): MainBackendComponent
     {
         return $this->makeComponent(ComponentEnum::DIV)
             ->setThemeManager($this->design->themeManager)
-            ->setContent($content)
-            ->setTheme('dialog', $variant)
-            ->setAttributes($this->sectionAttributes($variant));
+            ->setTheme('dialog', $name);
+    }
+
+    protected function defaultTitleLevel(): HeadingLevel
+    {
+        return HeadingLevel::H2;
+    }
+
+    protected function titleSection(): MainBackendComponent
+    {
+        return $this->sectionElement('title');
+    }
+
+    protected function createTitleHeading(ComponentEnum $enum, string $text): MainBackendComponent
+    {
+        return $this->makeComponent($enum)
+            ->setThemeManager($this->design->themeManager)
+            ->setContent($text)
+            ->setTheme('dialog', 'title')
+            ->setTheme('weight', 'bold');
     }
 }

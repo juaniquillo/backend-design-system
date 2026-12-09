@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Juaniquillo\BackendDesignSystem\Components;
 
 use Juaniquillo\BackendDesignSystem\Components\Individual\Element;
-use Juaniquillo\BackendDesignSystem\Concerns\IsDesignComponent;
+use Juaniquillo\BackendDesignSystem\Concerns\IsElementComponent;
 use Juaniquillo\BackendDesignSystem\Contracts\DesignComponent;
 use Juaniquillo\BackendDesignSystem\Theme\Size;
 use Juaniquillo\BackendDesignSystem\Theme\Trend;
@@ -21,7 +21,7 @@ use Juaniquillo\BaseBackendComponent\Contracts\BackendComponent;
  */
 final class Stat implements DesignComponent
 {
-    use IsDesignComponent;
+    use IsElementComponent;
 
     private string|DesignComponent|BackendComponent $label = '';
 
@@ -67,6 +67,7 @@ final class Stat implements DesignComponent
         $contents = [
             Element::make('dt', $this->design->themeManager)
                 ->setTheme('stat', 'label')
+                ->setTheme('weight', 'medium')
                 ->setContent($this->unwrap($this->label)),
         ];
 
@@ -75,6 +76,7 @@ final class Stat implements DesignComponent
             ->setContent(
                 Element::make('span', $this->design->themeManager)
                     ->setTheme('stat', $this->valueKey())
+                    ->setTheme('weight', 'bold')
                     ->setContent($this->unwrap($this->value)),
             );
 
@@ -107,6 +109,7 @@ final class Stat implements DesignComponent
         return Element::make('span', $this->design->themeManager)
             ->setTheme('stat', 'delta')
             ->setTheme('stat', 'delta-'.$this->trend->value)
+            ->setTheme('weight', 'semibold')
             ->setContents([
                 Element::make('span', $this->design->themeManager)
                     ->setAttribute('aria-hidden', 'true')

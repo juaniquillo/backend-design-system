@@ -22,4 +22,18 @@ final class Markup
 
         return $matched === 1 ? $matches[0] : '';
     }
+
+    /**
+     * The opening tag with the given name.
+     */
+    public static function tag(string $html, string $name): string
+    {
+        $matched = preg_match(
+            '/<'.preg_quote($name, '/').'[^>]*>/i',
+            $html,
+            $matches,
+        );
+
+        return $matched === 1 ? $matches[0] : '';
+    }
 }
