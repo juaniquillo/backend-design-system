@@ -68,6 +68,7 @@ final class Stat implements DesignComponent
             Element::make('dt', $this->design->themeManager)
                 ->setTheme('stat', 'label')
                 ->setTheme('weight', 'medium')
+                ->setTheme('ink', 'muted')
                 ->setContent($this->unwrap($this->label)),
         ];
 
@@ -77,6 +78,7 @@ final class Stat implements DesignComponent
                 Element::make('span', $this->design->themeManager)
                     ->setTheme('stat', $this->valueKey())
                     ->setTheme('weight', 'bold')
+                    ->setTheme('ink', 'strong')
                     ->setContent($this->unwrap($this->value)),
             );
 
@@ -106,19 +108,24 @@ final class Stat implements DesignComponent
             Trend::Flat => 'no change',
         };
 
-        return Element::make('span', $this->design->themeManager)
+        $element = Element::make('span', $this->design->themeManager)
             ->setTheme('stat', 'delta')
             ->setTheme('stat', 'delta-'.$this->trend->value)
-            ->setTheme('weight', 'semibold')
-            ->setContents([
-                Element::make('span', $this->design->themeManager)
-                    ->setAttribute('aria-hidden', 'true')
-                    ->setContent($arrow),
-                Element::make('span', $this->design->themeManager)
-                    ->setTheme('stat', 'screen-reader')
-                    ->setContent($word),
-                $delta,
-            ]);
+            ->setTheme('weight', 'semibold');
+
+        if ($this->trend === Trend::Flat) {
+            $element->setTheme('ink', 'muted');
+        }
+
+        return $element->setContents([
+            Element::make('span', $this->design->themeManager)
+                ->setAttribute('aria-hidden', 'true')
+                ->setContent($arrow),
+            Element::make('span', $this->design->themeManager)
+                ->setTheme('stat', 'screen-reader')
+                ->setContent($word),
+            $delta,
+        ]);
     }
 
     private function valueKey(): string

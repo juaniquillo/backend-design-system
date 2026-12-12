@@ -19,6 +19,7 @@ final class Divider implements DesignComponent
         return $this->makeComponent(ComponentEnum::DIV)
             ->setThemeManager($this->design->themeManager)
             ->setTheme('divider', Look::Default->value)
+            ->setTheme('line', 'default')
             ->setAttribute('role', 'separator')
             ->setAttributes($this->attributes);
     }

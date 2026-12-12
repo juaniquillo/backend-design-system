@@ -53,6 +53,7 @@ final class Heading implements DesignComponent
             ->setContent($this->text)
             ->setTheme('heading', $this->level->value)
             ->setTheme('weight', $this->weightKey())
+            ->setTheme('ink', 'strong')
             ->setAttributes($this->attributes);
     }
 

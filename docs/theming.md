@@ -205,9 +205,9 @@ return [
 ```
 
 Component variants use prefixed keys (`size.sm`, `state.disabled`). Shared scales keep
-the bare tokens: `Size::Sm->value` is `sm`, and the `text`, `space`, `radius`, `shadow`
-and `weight` files key on their bare tokens directly. Components add the prefix where
-the theme file needs it.
+the bare tokens: `Size::Sm->value` is `sm`, and the `text`, `space`, `radius`, `shadow`,
+`weight`, `surface`, `ink` and `line` files key on their bare tokens directly. Components
+add the prefix where the theme file needs it.
 
 A design folder must provide:
 
@@ -237,11 +237,26 @@ A design folder must provide:
 | `table` | `container`, `table`, `caption`, `head`, `header`, `body`, `row`, `cell`, `footer`, `empty` |
 | `tabs` | `container`, `list`, `item`, `link`, `state.current` |
 | `textarea` | `default`, `state.disabled` |
+| `ink` | `strong`, `body`, `muted`, `faint`, `hover-strong` |
+| `line` | `default`, `strong`, `hover`, `divider`, `accent` |
 | `radius` | `none`, `sm`, `md`, `lg`, `full` |
 | `shadow` | `none`, `sm`, `md`, `lg`, `xl` |
 | `space` | `xs`, `sm`, `md`, `lg` |
+| `surface` | `raised`, `sunken`, `sunken-soft`, `hover` |
 | `text` | `xs`, `sm`, `md`, `lg` |
 | `weight` | `normal`, `medium`, `semibold`, `bold` |
+
+The three palette scales split the neutral layer by role:
+
+- `surface` owns backgrounds: `raised` for cards, dialogs and fields, `sunken` for
+  table heads, `sunken-soft` for table footers and `hover` for row hover.
+- `ink` owns neutral text: `strong`, `body`, `muted`, `faint` and the `hover-strong`
+  interaction.
+- `line` owns neutral borders: `default`, `strong`, `hover`, `divider` and `accent`.
+
+Semantic colours stay in their component themes. Alerts, badge variants, links and
+trend deltas keep their own classes. Buttons and badge defaults still carry their own
+neutral variants; a `control` scale will cover them next.
 
 A missing file or key throws, so a typo surfaces during rendering instead of producing an
 unstyled element.

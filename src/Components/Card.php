@@ -63,6 +63,8 @@ final class Card implements DesignComponent
             ->setThemeManager($this->design->themeManager)
             ->setContents($contents)
             ->setTheme('card', 'container')
+            ->setTheme('surface', 'raised')
+            ->setTheme('line', 'default')
             ->setTheme('radius', 'md')
             ->setTheme('shadow', 'sm')
             ->setAttributes($this->attributes);
@@ -70,9 +72,15 @@ final class Card implements DesignComponent
 
     protected function sectionElement(string $name): MainBackendComponent
     {
-        return $this->makeComponent(ComponentEnum::DIV)
+        $section = $this->makeComponent(ComponentEnum::DIV)
             ->setThemeManager($this->design->themeManager)
             ->setTheme('card', $name);
+
+        if ($name !== 'body') {
+            $section->setTheme('line', 'default');
+        }
+
+        return $section;
     }
 
     protected function defaultTitleLevel(): HeadingLevel
@@ -91,6 +99,7 @@ final class Card implements DesignComponent
             ->setThemeManager($this->design->themeManager)
             ->setContent($text)
             ->setTheme('card', 'title')
+            ->setTheme('line', 'default')
             ->setTheme('weight', 'bold');
     }
 }

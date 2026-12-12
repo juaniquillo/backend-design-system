@@ -71,6 +71,10 @@ final class Link implements DesignComponent
             ->setContent($this->unwrap($this->label))
             ->setTheme('link', $variants->all());
 
+        if ($this->current) {
+            $link->setTheme('ink', 'strong');
+        }
+
         if ($this->href !== '') {
             $link->setAttribute('href', $this->href);
         }

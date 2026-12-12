@@ -50,20 +50,24 @@ final class Accordion implements DesignComponent
             $this->makeComponent(ComponentEnum::SUMMARY)
                 ->setThemeManager($this->design->themeManager)
                 ->setContent($summary)
-                ->setTheme('accordion', 'summary'),
+                ->setTheme('accordion', 'summary')
+                ->setTheme('ink', 'strong'),
         ];
 
         if ($content !== null) {
             $contents[] = $this->makeComponent(ComponentEnum::DIV)
                 ->setThemeManager($this->design->themeManager)
                 ->setContent($content)
-                ->setTheme('accordion', 'content');
+                ->setTheme('accordion', 'content')
+                ->setTheme('ink', 'body');
         }
 
         $details = $this->makeComponent(ComponentEnum::DETAILS)
             ->setThemeManager($this->design->themeManager)
             ->setContents($contents)
-            ->setTheme('accordion', 'container');
+            ->setTheme('accordion', 'container')
+            ->setTheme('surface', 'raised')
+            ->setTheme('line', 'default');
 
         if ($this->open) {
             $details->setAttribute('open', 'open');

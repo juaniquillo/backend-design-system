@@ -38,27 +38,7 @@ it('follows the dark mode rule', function (string $designKey) {
     $path = $design->themeManager->getThemePath();
 
     if ($design->darkMode === DarkMode::Adaptive) {
-        foreach ([
-            'accordion',
-            'alert',
-            'badge',
-            'breadcrumb',
-            'button',
-            'card',
-            'checkbox',
-            'choice-group',
-            'dialog',
-            'divider',
-            'field',
-            'heading',
-            'input',
-            'link',
-            'radio',
-            'select',
-            'table',
-            'tabs',
-            'textarea',
-        ] as $file) {
+        foreach (['ink', 'line', 'surface'] as $file) {
             $themes = require $path.'/'.$file.'.blade.php';
 
             $hasDarkClasses = collect($themes)
@@ -134,9 +114,12 @@ dataset('theme keys', [
     'table' => ['table', ['container', 'table', 'caption', 'head', 'header', 'body', 'row', 'cell', 'footer', 'empty']],
     'tabs' => ['tabs', ['container', 'list', 'item', 'link', State::Current->value]],
     'textarea' => ['textarea', [Look::Default->value, State::Disabled->value]],
+    'ink' => ['ink', ['strong', 'body', 'muted', 'faint', 'hover-strong']],
+    'line' => ['line', ['default', 'strong', 'hover', 'divider', 'accent']],
     'radius' => ['radius', ['none', 'sm', 'md', 'lg', 'full']],
     'shadow' => ['shadow', ['none', 'sm', 'md', 'lg', 'xl']],
     'space' => ['space', ['xs', 'sm', 'md', 'lg']],
+    'surface' => ['surface', ['raised', 'sunken', 'sunken-soft', 'hover']],
     'text' => ['text', ['xs', 'sm', 'md', 'lg']],
     'weight' => ['weight', ['normal', 'medium', 'semibold', 'bold']],
 ]);

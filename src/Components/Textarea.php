@@ -79,6 +79,8 @@ final class Textarea implements DesignComponent
         $textarea = $this->makeComponent(ComponentEnum::TEXTAREA)
             ->setThemeManager($this->design->themeManager)
             ->setTheme('textarea', $variants->all())
+            ->setTheme('surface', 'raised')
+            ->setTheme('line', 'strong')
             ->setTheme('radius', 'sm');
 
         if ($this->name !== '') {
