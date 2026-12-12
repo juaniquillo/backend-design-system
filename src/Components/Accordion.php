@@ -52,6 +52,7 @@ final class Accordion implements DesignComponent
                 ->setContent($summary)
                 ->setTheme('accordion', 'summary')
                 ->setTheme('ink', 'strong')
+                ->setTheme('weight', 'medium')
                 ->setTheme('focus', 'default'),
         ];
 

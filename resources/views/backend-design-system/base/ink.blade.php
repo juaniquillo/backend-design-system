@@ -7,4 +7,6 @@ return [
     'muted' => 'text-zinc-600',
     'faint' => 'text-zinc-400',
     'hover-strong' => 'hover:text-zinc-900',
+    'inverse' => 'text-white',
+    'on-surface' => 'text-black',
 ];

@@ -5,14 +5,14 @@ use Juaniquillo\BackendDesignSystem\Theme\State;
 
 // Base dark: dark only.
 return [
-    ButtonVariant::Default->value => 'bg-zinc-900 text-zinc-100 border border-zinc-700 hover:bg-zinc-800',
-    ButtonVariant::Primary->value => 'bg-zinc-100 text-black hover:bg-white',
-    ButtonVariant::Secondary->value => 'bg-zinc-800 text-zinc-100 hover:bg-zinc-700',
+    ButtonVariant::Default->value => 'border',
+    ButtonVariant::Primary->value => '',
+    ButtonVariant::Secondary->value => '',
     ButtonVariant::Danger->value => 'bg-red-900 text-white hover:bg-red-800',
-    ButtonVariant::Ghost->value => 'text-zinc-100 hover:bg-zinc-800',
-    'size.sm' => 'px-2 py-1 text-xs',
-    'size.md' => 'px-3 py-2 text-sm',
-    'size.lg' => 'px-4 py-2 text-base',
+    ButtonVariant::Ghost->value => '',
+    'size.sm' => 'text-xs',
+    'size.md' => 'text-sm',
+    'size.lg' => 'text-base',
     State::Disabled->value => 'opacity-50 cursor-not-allowed',
     State::Loading->value => 'opacity-75 cursor-wait',
 ];

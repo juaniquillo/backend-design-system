@@ -206,8 +206,8 @@ return [
 
 Component variants use prefixed keys (`size.sm`, `state.disabled`). Shared scales keep
 the bare tokens: `Size::Sm->value` is `sm`, and the `text`, `space`, `radius`, `shadow`,
-`weight`, `surface`, `ink`, `line` and `focus` files key on their bare tokens directly.
-Components add the prefix where the theme file needs it.
+`weight`, `surface`, `ink`, `line`, `focus` and `control` files key on their bare tokens
+directly. Components add the prefix where the theme file needs it.
 
 A design folder must provide:
 
@@ -237,27 +237,32 @@ A design folder must provide:
 | `table` | `container`, `table`, `caption`, `head`, `header`, `body`, `row`, `cell`, `footer`, `empty` |
 | `tabs` | `container`, `list`, `item`, `link`, `state.current` |
 | `textarea` | `default`, `state.disabled` |
+| `control` | `sm`, `md`, `lg` |
 | `focus` | `default` |
-| `ink` | `strong`, `body`, `muted`, `faint`, `hover-strong` |
-| `line` | `default`, `strong`, `hover`, `divider`, `accent` |
+| `ink` | `strong`, `body`, `muted`, `faint`, `hover-strong`, `inverse`, `on-surface` |
+| `line` | `default`, `strong`, `hover`, `divider`, `accent`, `control` |
 | `radius` | `none`, `sm`, `md`, `lg`, `full` |
 | `shadow` | `none`, `sm`, `md`, `lg`, `xl` |
 | `space` | `xs`, `sm`, `md`, `lg` |
-| `surface` | `raised`, `sunken`, `sunken-soft`, `hover` |
+| `surface` | `raised`, `sunken`, `sunken-soft`, `hover`, `inverse`, `muted`, `hover-raised`, `hover-inverse`, `hover-muted` |
 | `text` | `xs`, `sm`, `md`, `lg` |
 | `weight` | `normal`, `medium`, `semibold`, `bold` |
 
-The three palette scales split the neutral layer by role:
+The shared scales split the appearance layer by role:
 
+- `control` owns the padding shared by buttons and fields: `sm`, `md` and `lg`, keyed
+  by `Size`.
 - `surface` owns backgrounds: `raised` for cards, dialogs and fields, `sunken` for
-  table heads, `sunken-soft` for table footers and `hover` for row hover.
-- `ink` owns neutral text: `strong`, `body`, `muted`, `faint` and the `hover-strong`
-  interaction.
-- `line` owns neutral borders: `default`, `strong`, `hover`, `divider` and `accent`.
+  table heads, `sunken-soft` for table footers, `hover` for row hover, and `inverse`,
+  `muted` and the interaction hovers for controls.
+- `ink` owns neutral text: `strong`, `body`, `muted`, `faint`, `hover-strong`,
+  `inverse` and `on-surface`.
+- `line` owns neutral borders: `default`, `strong`, `hover`, `divider`, `accent` and
+  `control`.
 
 Semantic colours stay in their component themes. Alerts, badge variants, links and
-trend deltas keep their own classes. Buttons and badge defaults still carry their own
-neutral variants; a `control` scale will cover them next.
+trend deltas keep their own classes. Button and badge defaults take their neutral
+colours from the palette scales.
 
 `focus` owns the keyboard ring. It uses `focus-visible`, so pointer clicks stay clean,
 and its ring and offset colours contrast with the design's surface.

@@ -57,7 +57,7 @@ final class Breadcrumb implements DesignComponent
                 ->setTheme('breadcrumb', $current ? State::Current->value : 'link');
 
             if ($current) {
-                $link->setTheme('ink', 'strong');
+                $link->setTheme('ink', 'strong')->setTheme('weight', 'medium');
             }
 
             if ($hasHref && ! $current) {

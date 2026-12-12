@@ -633,13 +633,14 @@ Required files and keys:
 | `table` | `container`, `table`, `caption`, `head`, `header`, `body`, `row`, `cell`, `footer`, `empty` |
 | `tabs` | `container`, `list`, `item`, `link`, `state.current` |
 | `textarea` | `default`, `state.disabled` |
+| `control` | `sm`, `md`, `lg` |
 | `focus` | `default` |
-| `ink` | `strong`, `body`, `muted`, `faint`, `hover-strong` |
-| `line` | `default`, `strong`, `hover`, `divider`, `accent` |
+| `ink` | `strong`, `body`, `muted`, `faint`, `hover-strong`, `inverse`, `on-surface` |
+| `line` | `default`, `strong`, `hover`, `divider`, `accent`, `control` |
 | `radius` | `none`, `sm`, `md`, `lg`, `full` |
 | `shadow` | `none`, `sm`, `md`, `lg`, `xl` |
 | `space` | `xs`, `sm`, `md`, `lg` |
-| `surface` | `raised`, `sunken`, `sunken-soft`, `hover` |
+| `surface` | `raised`, `sunken`, `sunken-soft`, `hover`, `inverse`, `muted`, `hover-raised`, `hover-inverse`, `hover-muted` |
 | `text` | `xs`, `sm`, `md`, `lg` |
 | `weight` | `normal`, `medium`, `semibold`, `bold` |
 

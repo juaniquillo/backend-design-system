@@ -72,7 +72,8 @@ final class Alert implements DesignComponent
                 : $this->makeComponent(ComponentEnum::BOLD)
                     ->setThemeManager($this->design->themeManager)
                     ->setContent($title)
-                    ->setTheme('alert', 'title');
+                    ->setTheme('alert', 'title')
+                    ->setTheme('weight', 'bold');
         }
 
         if ($body !== null) {

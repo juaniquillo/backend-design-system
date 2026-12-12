@@ -153,7 +153,8 @@ final class Table implements DesignComponent
                 ->setTheme('table', 'head')
                 ->setTheme('surface', 'sunken')
                 ->setTheme('line', 'default')
-                ->setTheme('ink', 'strong');
+                ->setTheme('ink', 'strong')
+                ->setTheme('weight', 'semibold');
         }
 
         if ($this->rows !== []) {
@@ -231,7 +232,8 @@ final class Table implements DesignComponent
                 ->setTheme('table', 'footer')
                 ->setTheme('surface', 'sunken-soft')
                 ->setTheme('line', 'default')
-                ->setTheme('ink', 'strong');
+                ->setTheme('ink', 'strong')
+                ->setTheme('weight', 'medium');
         }
 
         $table = $this->makeComponent(ComponentEnum::TABLE)
