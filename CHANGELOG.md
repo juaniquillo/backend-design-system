@@ -5,6 +5,17 @@ All notable changes to `backend-design-system` will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [v0.9.0] - 2026-12-12
+
+### Added
+
+- `focus` design token with a single `default` variant. It adds a keyboard-only `focus-visible` ring with a surface-contrasting offset to `Button`, `Input`, `Select`, `Textarea`, `Link`, `Checkbox`, `Radio`, `Accordion`, and the focusable links in `Tabs` and `Breadcrumb`.
+- The ring adapts to each design: dark rings on light surfaces, light rings on dark surfaces, and both in `base-dual`. `Tabs` and `Breadcrumb` only focus their links, not the current `<span>`.
+
+### Migration
+
+- Application designs need `focus.blade.php`; copy it from a bundled design and adjust the ring and offset colours. `design-system:lint` reports the missing file.
+
 ## [v0.8.0] - 2026-12-11
 
 ### Added

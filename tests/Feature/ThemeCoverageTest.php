@@ -38,7 +38,7 @@ it('follows the dark mode rule', function (string $designKey) {
     $path = $design->themeManager->getThemePath();
 
     if ($design->darkMode === DarkMode::Adaptive) {
-        foreach (['ink', 'line', 'surface'] as $file) {
+        foreach (['focus', 'ink', 'line', 'surface'] as $file) {
             $themes = require $path.'/'.$file.'.blade.php';
 
             $hasDarkClasses = collect($themes)
@@ -114,6 +114,7 @@ dataset('theme keys', [
     'table' => ['table', ['container', 'table', 'caption', 'head', 'header', 'body', 'row', 'cell', 'footer', 'empty']],
     'tabs' => ['tabs', ['container', 'list', 'item', 'link', State::Current->value]],
     'textarea' => ['textarea', [Look::Default->value, State::Disabled->value]],
+    'focus' => ['focus', ['default']],
     'ink' => ['ink', ['strong', 'body', 'muted', 'faint', 'hover-strong']],
     'line' => ['line', ['default', 'strong', 'hover', 'divider', 'accent']],
     'radius' => ['radius', ['none', 'sm', 'md', 'lg', 'full']],

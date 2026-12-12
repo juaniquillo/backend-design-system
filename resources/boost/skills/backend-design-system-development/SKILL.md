@@ -633,6 +633,7 @@ Required files and keys:
 | `table` | `container`, `table`, `caption`, `head`, `header`, `body`, `row`, `cell`, `footer`, `empty` |
 | `tabs` | `container`, `list`, `item`, `link`, `state.current` |
 | `textarea` | `default`, `state.disabled` |
+| `focus` | `default` |
 | `ink` | `strong`, `body`, `muted`, `faint`, `hover-strong` |
 | `line` | `default`, `strong`, `hover`, `divider`, `accent` |
 | `radius` | `none`, `sm`, `md`, `lg`, `full` |

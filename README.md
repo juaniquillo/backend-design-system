@@ -26,8 +26,8 @@ echo Button::make()->label('Save')->variant(ButtonVariant::Primary);
 - **Themes are plain files.** One file per component or shared scale, returning an
   array of Tailwind classes keyed by enum values or bare tokens. A missing key is an
   error, not a silently unstyled element.
-- **Design tokens.** Radius, spacing, type size, weight, elevation and the neutral
-  palette are separate scales, so appearance stays portable across designs.
+- **Design tokens.** Radius, spacing, type size, weight, elevation, focus and the
+  neutral palette are separate scales, so appearance stays portable across designs.
 - **Accessible by default.** Field association, ids, `required`, `disabled`,
   `aria-invalid`, `aria-describedby` and live regions are wired by the components.
 - **No baseline JavaScript.** Every component is server-rendered HTML.

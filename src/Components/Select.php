@@ -78,7 +78,8 @@ final class Select implements DesignComponent
             ->setTheme('select', $variants->all())
             ->setTheme('surface', 'raised')
             ->setTheme('line', 'strong')
-            ->setTheme('radius', 'sm');
+            ->setTheme('radius', 'sm')
+            ->setTheme('focus', 'default');
 
         if ($this->name !== '') {
             $select->setAttribute('name', $this->name);

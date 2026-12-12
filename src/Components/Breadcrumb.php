@@ -61,6 +61,7 @@ final class Breadcrumb implements DesignComponent
             }
 
             if ($hasHref && ! $current) {
+                $link->setTheme('focus', 'default');
                 $link->setAttribute('href', $href);
             }
 
