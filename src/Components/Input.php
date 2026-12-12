@@ -90,6 +90,7 @@ final class Input implements DesignComponent
             ->setTheme('surface', 'raised')
             ->setTheme('line', 'strong')
             ->setTheme('radius', 'sm')
+            ->setTheme('focus', 'default')
             ->setAttribute('type', $this->type);
 
         if ($this->name !== '') {

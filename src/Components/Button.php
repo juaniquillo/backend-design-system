@@ -92,6 +92,7 @@ final class Button implements DesignComponent
             ->setContent($this->unwrap($this->label))
             ->setTheme('button', $variants->all())
             ->setTheme('radius', 'md')
+            ->setTheme('focus', 'default')
             ->setAttribute('type', $this->type);
 
         if ($this->disabled || $this->loading) {

@@ -69,7 +69,8 @@ final class Link implements DesignComponent
         $link = $this->makeComponent(ComponentEnum::LINK)
             ->setThemeManager($this->design->themeManager)
             ->setContent($this->unwrap($this->label))
-            ->setTheme('link', $variants->all());
+            ->setTheme('link', $variants->all())
+            ->setTheme('focus', 'default');
 
         if ($this->current) {
             $link->setTheme('ink', 'strong');

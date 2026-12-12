@@ -61,6 +61,7 @@ final class Tabs implements DesignComponent
             }
 
             if ($hasHref) {
+                $tab->setTheme('focus', 'default');
                 $tab->setAttribute('href', $href);
             }
 

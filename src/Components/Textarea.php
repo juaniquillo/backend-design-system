@@ -81,7 +81,8 @@ final class Textarea implements DesignComponent
             ->setTheme('textarea', $variants->all())
             ->setTheme('surface', 'raised')
             ->setTheme('line', 'strong')
-            ->setTheme('radius', 'sm');
+            ->setTheme('radius', 'sm')
+            ->setTheme('focus', 'default');
 
         if ($this->name !== '') {
             $textarea->setAttribute('name', $this->name);
