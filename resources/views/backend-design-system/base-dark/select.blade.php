@@ -5,6 +5,6 @@ use Juaniquillo\BackendDesignSystem\Theme\State;
 
 // Base dark: dark only.
 return [
-    Look::Default->value => 'text-zinc-100 px-3 py-2 w-full',
+    Look::Default->value => 'text-zinc-100 w-full',
     State::Disabled->value => 'opacity-50 cursor-not-allowed',
 ];

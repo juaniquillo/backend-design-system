@@ -9,6 +9,7 @@ use Juaniquillo\BackendComponents\MainBackendComponent;
 use Juaniquillo\BackendDesignSystem\Concerns\IsDesignComponent;
 use Juaniquillo\BackendDesignSystem\Contracts\DesignComponent;
 use Juaniquillo\BackendDesignSystem\Theme\Look;
+use Juaniquillo\BackendDesignSystem\Theme\Size;
 use Juaniquillo\BackendDesignSystem\Theme\State;
 use Juaniquillo\BackendDesignSystem\Theme\ThemeVariants;
 
@@ -90,6 +91,7 @@ final class Input implements DesignComponent
             ->setTheme('surface', 'raised')
             ->setTheme('line', 'strong')
             ->setTheme('radius', 'sm')
+            ->setTheme('control', Size::Md->value)
             ->setTheme('focus', 'default')
             ->setAttribute('type', $this->type);
 

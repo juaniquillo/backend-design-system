@@ -73,7 +73,7 @@ final class Link implements DesignComponent
             ->setTheme('focus', 'default');
 
         if ($this->current) {
-            $link->setTheme('ink', 'strong');
+            $link->setTheme('ink', 'strong')->setTheme('weight', 'semibold');
         }
 
         if ($this->href !== '') {

@@ -5,6 +5,19 @@ All notable changes to `backend-design-system` will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [v0.10.0] - 2026-12-12
+
+### Added
+
+- `control` design scale, keyed by `Size`, with `sm`, `md` and `lg` padding shared by buttons and fields.
+- `surface` gains `inverse`, `muted`, `hover-raised`, `hover-inverse` and `hover-muted`; `ink` gains `inverse` and `on-surface`; `line` gains `control`. Default, primary, secondary and ghost buttons plus the default badge now take their neutral colours from these scales.
+- The remaining inline weights in `Accordion`, `Alert`, `Breadcrumb`, `ChoiceGroup`, `Link`, `Table` and `Tabs` now use the `weight` token.
+
+### Migration
+
+- Application designs need `control.blade.php` and the new `surface`, `ink` and `line` keys. `design-system:lint` reports the missing file and keys.
+- `button.size.*` no longer carries padding, and the neutral button and badge variants no longer carry their own `zinc-*` classes. The components compose them from the scales; visual output is unchanged for the bundled designs.
+
 ## [v0.9.0] - 2026-12-12
 
 ### Added

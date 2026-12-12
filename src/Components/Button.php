@@ -91,9 +91,12 @@ final class Button implements DesignComponent
             ->setThemeManager($this->design->themeManager)
             ->setContent($this->unwrap($this->label))
             ->setTheme('button', $variants->all())
+            ->setTheme('control', $this->size->value)
             ->setTheme('radius', 'md')
             ->setTheme('focus', 'default')
             ->setAttribute('type', $this->type);
+
+        $this->applyNeutralVariant($button);
 
         if ($this->disabled || $this->loading) {
             $button->setAttribute('disabled', 'disabled');
@@ -104,5 +107,28 @@ final class Button implements DesignComponent
         }
 
         return $button->setAttributes($this->attributes);
+    }
+
+    private function applyNeutralVariant(MainBackendComponent $button): void
+    {
+        match ($this->variant) {
+            ButtonVariant::Default => $button
+                ->setTheme('surface', 'raised')
+                ->setTheme('ink', 'on-surface')
+                ->setTheme('line', 'control')
+                ->setTheme('surface', 'hover-raised'),
+            ButtonVariant::Primary => $button
+                ->setTheme('surface', 'inverse')
+                ->setTheme('ink', 'inverse')
+                ->setTheme('surface', 'hover-inverse'),
+            ButtonVariant::Secondary => $button
+                ->setTheme('surface', 'muted')
+                ->setTheme('ink', 'on-surface')
+                ->setTheme('surface', 'hover-muted'),
+            ButtonVariant::Ghost => $button
+                ->setTheme('ink', 'on-surface')
+                ->setTheme('surface', 'hover-raised'),
+            ButtonVariant::Danger => null,
+        };
     }
 }

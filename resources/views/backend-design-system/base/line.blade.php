@@ -7,4 +7,5 @@ return [
     'hover' => 'hover:border-zinc-300',
     'divider' => 'divide-zinc-200',
     'accent' => 'border-zinc-900',
+    'control' => 'border-zinc-400',
 ];

@@ -36,12 +36,17 @@ final class Badge implements DesignComponent
 
     protected function build(): MainBackendComponent
     {
-        return $this->makeComponent(ComponentEnum::SPAN)
+        $badge = $this->makeComponent(ComponentEnum::SPAN)
             ->setThemeManager($this->design->themeManager)
             ->setContent($this->unwrap($this->label))
             ->setTheme('badge', ThemeVariants::make()->look($this->variant)->all())
             ->setTheme('radius', 'sm')
-            ->setTheme('weight', 'medium')
-            ->setAttributes($this->attributes);
+            ->setTheme('weight', 'medium');
+
+        if ($this->variant === BadgeVariant::Default) {
+            $badge->setTheme('surface', 'muted')->setTheme('ink', 'on-surface');
+        }
+
+        return $badge->setAttributes($this->attributes);
     }
 }

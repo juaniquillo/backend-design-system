@@ -63,7 +63,8 @@ final class ChoiceGroup implements DesignComponent
                 ->setThemeManager($this->design->themeManager)
                 ->setContent($this->legend)
                 ->setTheme('choice-group', 'legend')
-                ->setTheme('ink', 'strong'),
+                ->setTheme('ink', 'strong')
+                ->setTheme('weight', 'medium'),
         ];
 
         $choices = [];

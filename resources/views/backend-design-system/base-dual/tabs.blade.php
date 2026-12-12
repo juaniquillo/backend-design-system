@@ -8,5 +8,5 @@ return [
     'list' => 'flex flex-wrap gap-2',
     'item' => 'flex',
     'link' => 'border-b-2 border-transparent px-3 py-2',
-    State::Current->value => 'border-b-2 px-3 py-2 font-medium',
+    State::Current->value => 'border-b-2 px-3 py-2',
 ];

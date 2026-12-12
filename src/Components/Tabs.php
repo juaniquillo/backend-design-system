@@ -55,7 +55,7 @@ final class Tabs implements DesignComponent
                 ->setTheme('tabs', $current ? State::Current->value : 'link');
 
             if ($current) {
-                $tab->setTheme('ink', 'strong')->setTheme('line', 'accent');
+                $tab->setTheme('ink', 'strong')->setTheme('line', 'accent')->setTheme('weight', 'medium');
             } else {
                 $tab->setTheme('ink', 'muted')->setTheme('ink', 'hover-strong')->setTheme('line', 'hover');
             }
