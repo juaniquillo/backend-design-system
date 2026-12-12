@@ -85,6 +85,9 @@ final class Dialog implements DesignComponent
             ->setThemeManager($this->design->themeManager)
             ->setContents($contents)
             ->setTheme('dialog', 'container')
+            ->setTheme('surface', 'raised')
+            ->setTheme('line', 'default')
+            ->setTheme('ink', 'strong')
             ->setTheme('radius', 'md')
             ->setTheme('shadow', 'lg');
 
@@ -105,9 +108,15 @@ final class Dialog implements DesignComponent
 
     protected function sectionElement(string $name): MainBackendComponent
     {
-        return $this->makeComponent(ComponentEnum::DIV)
+        $section = $this->makeComponent(ComponentEnum::DIV)
             ->setThemeManager($this->design->themeManager)
             ->setTheme('dialog', $name);
+
+        if ($name !== 'body') {
+            $section->setTheme('line', 'default');
+        }
+
+        return $section;
     }
 
     protected function defaultTitleLevel(): HeadingLevel
@@ -126,6 +135,7 @@ final class Dialog implements DesignComponent
             ->setThemeManager($this->design->themeManager)
             ->setContent($text)
             ->setTheme('dialog', 'title')
+            ->setTheme('line', 'default')
             ->setTheme('weight', 'bold');
     }
 }

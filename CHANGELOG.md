@@ -5,6 +5,18 @@ All notable changes to `backend-design-system` will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [v0.8.0] - 2026-12-11
+
+### Added
+
+- `surface`, `ink` and `line` design tokens. They split the neutral palette by role: `surface` owns backgrounds (`raised`, `sunken`, `sunken-soft`, `hover`), `ink` owns text (`strong`, `body`, `muted`, `faint`, `hover-strong`) and `line` owns borders (`default`, `strong`, `hover`, `divider`, `accent`).
+- `Card`, `Dialog`, `Table`, `Accordion`, `Input`, `Select`, `Textarea`, `Divider`, `Heading`, `Stat`, `Tabs`, `Breadcrumb`, `ChoiceGroup` and `Link` now take their passive chrome from those scales. Semantic colours stay in the component themes, and buttons and badge defaults keep their own neutral variants.
+
+### Migration
+
+- Application designs need `surface.blade.php`, `ink.blade.php` and `line.blade.php`. Copy them from a bundled design and adjust the palette. `design-system:lint` reports the missing files and keys.
+- No visual change is intended for the bundled designs: the token values reproduce the classes that used to sit inline in the component theme files. Input text colours remain in the `input`, `select` and `textarea` themes.
+
 ## [v0.7.0] - 2026-12-08
 
 ### Changed (breaking)

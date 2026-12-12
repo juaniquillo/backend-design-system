@@ -56,6 +56,10 @@ final class Breadcrumb implements DesignComponent
                 ->setContent($label)
                 ->setTheme('breadcrumb', $current ? State::Current->value : 'link');
 
+            if ($current) {
+                $link->setTheme('ink', 'strong');
+            }
+
             if ($hasHref && ! $current) {
                 $link->setAttribute('href', $href);
             }
@@ -73,6 +77,7 @@ final class Breadcrumb implements DesignComponent
                     ->setThemeManager($this->design->themeManager)
                     ->setContent($this->separator)
                     ->setTheme('breadcrumb', 'separator')
+                    ->setTheme('ink', 'faint')
                     ->setAttribute('aria-hidden', 'true');
             }
 

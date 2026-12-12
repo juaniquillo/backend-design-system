@@ -62,7 +62,8 @@ final class ChoiceGroup implements DesignComponent
             $this->makeComponent(ComponentEnum::LEGEND)
                 ->setThemeManager($this->design->themeManager)
                 ->setContent($this->legend)
-                ->setTheme('choice-group', 'legend'),
+                ->setTheme('choice-group', 'legend')
+                ->setTheme('ink', 'strong'),
         ];
 
         $choices = [];

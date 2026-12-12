@@ -87,6 +87,8 @@ final class Input implements DesignComponent
         $input = $this->makeComponent(ComponentEnum::TEXT_INPUT)
             ->setThemeManager($this->design->themeManager)
             ->setTheme('input', $variants->all())
+            ->setTheme('surface', 'raised')
+            ->setTheme('line', 'strong')
             ->setTheme('radius', 'sm')
             ->setAttribute('type', $this->type);
 

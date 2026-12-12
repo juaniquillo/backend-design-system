@@ -54,6 +54,12 @@ final class Tabs implements DesignComponent
                 ->setContent($label)
                 ->setTheme('tabs', $current ? State::Current->value : 'link');
 
+            if ($current) {
+                $tab->setTheme('ink', 'strong')->setTheme('line', 'accent');
+            } else {
+                $tab->setTheme('ink', 'muted')->setTheme('ink', 'hover-strong')->setTheme('line', 'hover');
+            }
+
             if ($hasHref) {
                 $tab->setAttribute('href', $href);
             }
@@ -76,6 +82,7 @@ final class Tabs implements DesignComponent
             ->setThemeManager($this->design->themeManager)
             ->setContents([$list])
             ->setTheme('tabs', 'container')
+            ->setTheme('line', 'default')
             ->setAttribute('role', 'navigation')
             ->setAttribute('aria-label', $this->ariaLabel)
             ->setAttributes($this->attributes);

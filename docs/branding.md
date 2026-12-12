@@ -103,9 +103,14 @@ If the mark has meaning without the wordmark, inline the SVG with
 | Concern | Owner |
 |---|---|
 | Component structure, spacing, states, dark mode | The design's theme files |
+| Neutral surfaces, text and borders inside components | The design's `surface`, `ink` and `line` scales |
 | Typography scale and card layout | The design's theme files |
 | Brand palette, mark, wordmark, marketing surfaces | The application |
 | A brand-shaped component variant used everywhere | A new application design, not an override at the call site |
+
+A design's neutral palette is a design token, not a brand token. Swapping `surface`,
+`ink` and `line` restyles the components; the brand palette in `@theme` stays on the
+page around them.
 
 A page can wear the brand while the components stay design-driven:
 

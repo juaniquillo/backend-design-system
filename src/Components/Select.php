@@ -76,6 +76,8 @@ final class Select implements DesignComponent
         $select = $this->makeComponent(ComponentEnum::SELECT)
             ->setThemeManager($this->design->themeManager)
             ->setTheme('select', $variants->all())
+            ->setTheme('surface', 'raised')
+            ->setTheme('line', 'strong')
             ->setTheme('radius', 'sm');
 
         if ($this->name !== '') {

@@ -129,7 +129,9 @@ final class Table implements DesignComponent
             $sections[] = $this->makeComponent(ComponentEnum::CAPTION)
                 ->setThemeManager($this->design->themeManager)
                 ->setContent($this->unwrap($this->caption))
-                ->setTheme('table', 'caption');
+                ->setTheme('table', 'caption')
+                ->setTheme('line', 'default')
+                ->setTheme('ink', 'muted');
         }
 
         if ($this->headers !== []) {
@@ -145,9 +147,13 @@ final class Table implements DesignComponent
                     $this->makeComponent(ComponentEnum::TR)
                         ->setThemeManager($this->design->themeManager)
                         ->setContents($cells)
-                        ->setTheme('table', 'row'),
+                        ->setTheme('table', 'row')
+                        ->setTheme('surface', 'hover'),
                 ])
-                ->setTheme('table', 'head');
+                ->setTheme('table', 'head')
+                ->setTheme('surface', 'sunken')
+                ->setTheme('line', 'default')
+                ->setTheme('ink', 'strong');
         }
 
         if ($this->rows !== []) {
@@ -165,7 +171,8 @@ final class Table implements DesignComponent
                 $bodyRow = $this->makeComponent(ComponentEnum::TR)
                     ->setThemeManager($this->design->themeManager)
                     ->setContents($cells)
-                    ->setTheme('table', 'row');
+                    ->setTheme('table', 'row')
+                    ->setTheme('surface', 'hover');
 
                 if ($normalized['attributes'] !== []) {
                     $bodyRow->setAttributes($normalized['attributes']);
@@ -177,12 +184,14 @@ final class Table implements DesignComponent
             $sections[] = $this->makeComponent(ComponentEnum::TBODY)
                 ->setThemeManager($this->design->themeManager)
                 ->setContents($bodyRows)
-                ->setTheme('table', 'body');
+                ->setTheme('table', 'body')
+                ->setTheme('line', 'divider');
         } elseif ($this->empty !== null) {
             $emptyCell = $this->makeComponent(ComponentEnum::TD)
                 ->setThemeManager($this->design->themeManager)
                 ->setContent($this->unwrap($this->empty))
-                ->setTheme('table', 'empty');
+                ->setTheme('table', 'empty')
+                ->setTheme('ink', 'muted');
 
             $headerCount = count($this->headers);
 
@@ -196,9 +205,11 @@ final class Table implements DesignComponent
                     $this->makeComponent(ComponentEnum::TR)
                         ->setThemeManager($this->design->themeManager)
                         ->setContents([$emptyCell])
-                        ->setTheme('table', 'row'),
+                        ->setTheme('table', 'row')
+                        ->setTheme('surface', 'hover'),
                 ])
-                ->setTheme('table', 'body');
+                ->setTheme('table', 'body')
+                ->setTheme('line', 'divider');
         }
 
         if ($this->footer !== []) {
@@ -214,20 +225,27 @@ final class Table implements DesignComponent
                     $this->makeComponent(ComponentEnum::TR)
                         ->setThemeManager($this->design->themeManager)
                         ->setContents($cells)
-                        ->setTheme('table', 'row'),
+                        ->setTheme('table', 'row')
+                        ->setTheme('surface', 'hover'),
                 ])
-                ->setTheme('table', 'footer');
+                ->setTheme('table', 'footer')
+                ->setTheme('surface', 'sunken-soft')
+                ->setTheme('line', 'default')
+                ->setTheme('ink', 'strong');
         }
 
         $table = $this->makeComponent(ComponentEnum::TABLE)
             ->setThemeManager($this->design->themeManager)
             ->setContents($sections)
-            ->setTheme('table', 'table');
+            ->setTheme('table', 'table')
+            ->setTheme('ink', 'strong');
 
         return $this->makeComponent(ComponentEnum::DIV)
             ->setThemeManager($this->design->themeManager)
             ->setContents([$table])
             ->setTheme('table', 'container')
+            ->setTheme('surface', 'raised')
+            ->setTheme('line', 'default')
             ->setAttributes($this->attributes);
     }
 }
