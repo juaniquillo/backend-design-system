@@ -18,8 +18,6 @@ use Juaniquillo\BackendDesignSystem\Components\Table;
 use Juaniquillo\BackendDesignSystem\Components\Tabs;
 use Juaniquillo\BackendDesignSystem\Components\Text;
 use Juaniquillo\BackendDesignSystem\Designs\Design;
-use Juaniquillo\BackendDesignSystem\Theme\AlertVariant;
-use Juaniquillo\BackendDesignSystem\Theme\BadgeVariant;
 use Juaniquillo\BackendDesignSystem\Theme\HeadingLevel;
 
 it('nests design components in a card without component()', function () {
@@ -47,7 +45,7 @@ it('nests design components in an alert without component()', function () {
 
     $view = $this->blade('{{ $component }}', [
         'component' => Alert::make($design)
-            ->variant(AlertVariant::Danger)
+            ->variant(Alert::DANGER)
             ->title(Text::make($design)->text('Export failed')->inline())
             ->body(Text::make($design)->text('The file could not be generated.'))
             ->live(),
@@ -111,7 +109,7 @@ it('nests design components in a table without component()', function () {
             ->rows([
                 [
                     Link::make($design)->label('Alice')->href('/users/1'),
-                    Badge::make($design)->label('Active')->variant(BadgeVariant::Success),
+                    Badge::make($design)->label('Active')->variant(Badge::SUCCESS),
                 ],
             ])
             ->footer([

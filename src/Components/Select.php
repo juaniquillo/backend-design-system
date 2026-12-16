@@ -79,6 +79,7 @@ final class Select implements DesignComponent
             ->setTheme('select', $variants->all())
             ->setTheme('surface', 'raised')
             ->setTheme('line', 'strong')
+            ->setTheme('ink', 'on-surface')
             ->setTheme('radius', 'sm')
             ->setTheme('control', Size::Md->value)
             ->setTheme('focus', 'default');

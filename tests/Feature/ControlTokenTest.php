@@ -7,6 +7,7 @@ use Juaniquillo\BackendDesignSystem\Components\Alert;
 use Juaniquillo\BackendDesignSystem\Components\Badge;
 use Juaniquillo\BackendDesignSystem\Components\Breadcrumb;
 use Juaniquillo\BackendDesignSystem\Components\Button;
+use Juaniquillo\BackendDesignSystem\Components\Checkbox;
 use Juaniquillo\BackendDesignSystem\Components\ChoiceGroup;
 use Juaniquillo\BackendDesignSystem\Components\Input;
 use Juaniquillo\BackendDesignSystem\Components\Link;
@@ -16,8 +17,6 @@ use Juaniquillo\BackendDesignSystem\Components\Table;
 use Juaniquillo\BackendDesignSystem\Components\Tabs;
 use Juaniquillo\BackendDesignSystem\Components\Textarea;
 use Juaniquillo\BackendDesignSystem\Designs\Design;
-use Juaniquillo\BackendDesignSystem\Theme\BadgeVariant;
-use Juaniquillo\BackendDesignSystem\Theme\ButtonVariant;
 use Juaniquillo\BackendDesignSystem\Theme\Size;
 
 dataset('control designs', [
@@ -27,6 +26,8 @@ dataset('control designs', [
         'secondary' => ['bg-zinc-200', 'text-black', 'hover:bg-zinc-300'],
         'ghost' => ['text-black', 'hover:bg-zinc-100'],
         'badge' => ['bg-zinc-200', 'text-black'],
+        'field' => ['text-black'],
+        'accent' => ['accent-zinc-900'],
     ]],
     'base-dark' => ['base-dark', [
         'default' => ['bg-zinc-900', 'text-zinc-100', 'border-zinc-700', 'hover:bg-zinc-800'],
@@ -34,6 +35,8 @@ dataset('control designs', [
         'secondary' => ['bg-zinc-800', 'text-zinc-100', 'hover:bg-zinc-700'],
         'ghost' => ['text-zinc-100', 'hover:bg-zinc-800'],
         'badge' => ['bg-zinc-800', 'text-zinc-100'],
+        'field' => ['text-zinc-100'],
+        'accent' => ['accent-zinc-100'],
     ]],
     'base-dual' => ['base-dual', [
         'default' => ['bg-white', 'dark:bg-zinc-900', 'text-black', 'dark:text-zinc-100', 'border-zinc-300', 'dark:border-zinc-700', 'hover:bg-zinc-100', 'dark:hover:bg-zinc-800'],
@@ -41,6 +44,8 @@ dataset('control designs', [
         'secondary' => ['bg-zinc-200', 'dark:bg-zinc-800', 'text-black', 'dark:text-zinc-100', 'hover:bg-zinc-300', 'dark:hover:bg-zinc-700'],
         'ghost' => ['text-black', 'dark:text-zinc-100', 'hover:bg-zinc-100', 'dark:hover:bg-zinc-800'],
         'badge' => ['bg-zinc-200', 'dark:bg-zinc-800', 'text-black', 'dark:text-zinc-100'],
+        'field' => ['text-black', 'dark:text-zinc-100'],
+        'accent' => ['accent-zinc-900', 'dark:accent-zinc-100'],
     ]],
 ]);
 
@@ -53,20 +58,23 @@ it('takes button and badge neutrals from the palette tokens', function (string $
 
     $buttons = [
         'default' => Button::make($design)->label('Default'),
-        'primary' => Button::make($design)->label('Primary')->variant(ButtonVariant::Primary),
-        'secondary' => Button::make($design)->label('Secondary')->variant(ButtonVariant::Secondary),
-        'ghost' => Button::make($design)->label('Ghost')->variant(ButtonVariant::Ghost),
+        'primary' => Button::make($design)->label('Primary')->variant(Button::PRIMARY),
+        'secondary' => Button::make($design)->label('Secondary')->variant(Button::SECONDARY),
+        'ghost' => Button::make($design)->label('Ghost')->variant(Button::GHOST),
     ];
 
     foreach ($buttons as $key => $button) {
         expect($button->toHtml())->toContain(...$expected[$key]);
     }
 
-    expect(Badge::make($design)->label('New')->toHtml())->toContain(...$expected['badge']);
+    expect(Badge::make($design)->label('New')->toHtml())->toContain(...$expected['badge'])
+        ->and(Input::make($design)->name('email')->toHtml())->toContain(...$expected['field'])
+        ->and(Checkbox::make($design)->name('terms')->label('Accept')->toHtml())->toContain(...$expected['accent'])
+        ->and(Radio::make($design)->name('plan')->value('free')->label('Free')->toHtml())->toContain(...$expected['accent']);
 })->with('control designs');
 
 it('keeps semantic badge variants out of the neutral roles', function () {
-    $html = Badge::make()->label('Fail')->variant(BadgeVariant::Danger)->toHtml();
+    $html = Badge::make()->label('Fail')->variant(Badge::DANGER)->toHtml();
 
     expect($html)->toContain('bg-red-100')
         ->not->toContain('bg-zinc-200');

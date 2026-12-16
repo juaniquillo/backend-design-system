@@ -27,7 +27,6 @@ use Juaniquillo\BackendDesignSystem\Components\Tabs;
 use Juaniquillo\BackendDesignSystem\Components\Text;
 use Juaniquillo\BackendDesignSystem\Components\Textarea;
 use Juaniquillo\BackendDesignSystem\Designs\Design;
-use Juaniquillo\BackendDesignSystem\Theme\AlertVariant;
 use Juaniquillo\BackendDesignSystem\Theme\HeadingLevel;
 
 it('renders the expected blade output', function (callable $factory, array $assertions) {
@@ -403,11 +402,11 @@ dataset('component states', [
         ['disabled="disabled"'],
     ],
     'live warning alert' => [
-        fn (Design $design) => Alert::make($design)->variant(AlertVariant::Warning)->live()->title('Careful')->body('Body'),
+        fn (Design $design) => Alert::make($design)->variant(Alert::WARNING)->live()->title('Careful')->body('Body'),
         ['role="alert"'],
     ],
     'live info alert' => [
-        fn (Design $design) => Alert::make($design)->variant(AlertVariant::Info)->live()->title('Heads up')->body('Body'),
+        fn (Design $design) => Alert::make($design)->variant(Alert::INFO)->live()->title('Heads up')->body('Body'),
         ['role="status"'],
     ],
     'empty table with colspan' => [

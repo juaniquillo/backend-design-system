@@ -73,6 +73,7 @@ final class Radio implements DesignComponent
         $box = $this->makeComponent(ComponentEnum::RADIO_INPUT)
             ->setThemeManager($this->design->themeManager)
             ->setTheme('radio', 'box')
+            ->setTheme('accent', 'default')
             ->setTheme('focus', 'default');
 
         if ($this->name !== '') {

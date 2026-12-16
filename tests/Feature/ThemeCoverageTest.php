@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
+use Juaniquillo\BackendDesignSystem\Components\Alert;
+use Juaniquillo\BackendDesignSystem\Components\Badge;
+use Juaniquillo\BackendDesignSystem\Components\Button;
 use Juaniquillo\BackendDesignSystem\Designs\DarkMode;
 use Juaniquillo\BackendDesignSystem\Designs\Design;
-use Juaniquillo\BackendDesignSystem\Theme\AlertVariant;
-use Juaniquillo\BackendDesignSystem\Theme\BadgeVariant;
-use Juaniquillo\BackendDesignSystem\Theme\ButtonVariant;
 use Juaniquillo\BackendDesignSystem\Theme\HeadingLevel;
 use Juaniquillo\BackendDesignSystem\Theme\Look;
 use Juaniquillo\BackendDesignSystem\Theme\Size;
@@ -38,7 +38,7 @@ it('follows the dark mode rule', function (string $designKey) {
     $path = $design->themeManager->getThemePath();
 
     if ($design->darkMode === DarkMode::Adaptive) {
-        foreach (['focus', 'ink', 'line', 'surface'] as $file) {
+        foreach (['accent', 'focus', 'ink', 'line', 'surface'] as $file) {
             $themes = require $path.'/'.$file.'.blade.php';
 
             $hasDarkClasses = collect($themes)
@@ -82,15 +82,15 @@ it('shapes every badge as a chip', function (string $designKey) {
 
 dataset('theme keys', [
     'accordion' => ['accordion', ['container', 'summary', 'content']],
-    'alert' => ['alert', [
-        ...array_map(fn (AlertVariant $case): string => $case->value, AlertVariant::cases()),
-        'title',
-        'body',
-    ]],
-    'badge' => ['badge', array_map(fn (BadgeVariant $case): string => $case->value, BadgeVariant::cases())],
+    'alert' => ['alert', [Alert::INFO, Alert::SUCCESS, Alert::WARNING, Alert::DANGER, 'title', 'body']],
+    'badge' => ['badge', [Badge::DEFAULT, Badge::SUCCESS, Badge::INFO, Badge::WARNING, Badge::DANGER]],
     'breadcrumb' => ['breadcrumb', ['container', 'list', 'item', 'link', State::Current->value, 'separator']],
     'button' => ['button', [
-        ...array_map(fn (ButtonVariant $case): string => $case->value, ButtonVariant::cases()),
+        Button::DEFAULT,
+        Button::PRIMARY,
+        Button::SECONDARY,
+        Button::DANGER,
+        Button::GHOST,
         ...array_map(fn (Size $case): string => 'size.'.$case->value, Size::cases()),
         State::Disabled->value,
         State::Loading->value,
@@ -114,6 +114,7 @@ dataset('theme keys', [
     'table' => ['table', ['container', 'table', 'caption', 'head', 'header', 'body', 'row', 'cell', 'footer', 'empty']],
     'tabs' => ['tabs', ['container', 'list', 'item', 'link', State::Current->value]],
     'textarea' => ['textarea', [Look::Default->value, State::Disabled->value]],
+    'accent' => ['accent', ['default']],
     'control' => ['control', array_map(fn (Size $case): string => $case->value, Size::cases())],
     'focus' => ['focus', ['default']],
     'ink' => ['ink', ['strong', 'body', 'muted', 'faint', 'hover-strong', 'inverse', 'on-surface']],

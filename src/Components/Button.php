@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 namespace Juaniquillo\BackendDesignSystem\Components;
 
+use InvalidArgumentException;
 use Juaniquillo\BackendComponents\Enums\ComponentEnum;
 use Juaniquillo\BackendComponents\MainBackendComponent;
 use Juaniquillo\BackendDesignSystem\Concerns\IsDesignComponent;
 use Juaniquillo\BackendDesignSystem\Contracts\DesignComponent;
-use Juaniquillo\BackendDesignSystem\Theme\ButtonVariant;
 use Juaniquillo\BackendDesignSystem\Theme\Size;
 use Juaniquillo\BackendDesignSystem\Theme\State;
 use Juaniquillo\BackendDesignSystem\Theme\ThemeVariants;
@@ -18,9 +18,28 @@ final class Button implements DesignComponent
 {
     use IsDesignComponent;
 
+    public const string DEFAULT = 'default';
+
+    public const string PRIMARY = 'primary';
+
+    public const string SECONDARY = 'secondary';
+
+    public const string DANGER = 'danger';
+
+    public const string GHOST = 'ghost';
+
+    /** @var list<string> */
+    private const array VARIANTS = [
+        self::DEFAULT,
+        self::PRIMARY,
+        self::SECONDARY,
+        self::DANGER,
+        self::GHOST,
+    ];
+
     private string|DesignComponent|BackendComponent $label = '';
 
-    private ButtonVariant $variant = ButtonVariant::Default;
+    private string $variant = self::DEFAULT;
 
     private Size $size = Size::Md;
 
@@ -37,8 +56,12 @@ final class Button implements DesignComponent
         return $this;
     }
 
-    public function variant(ButtonVariant $variant): static
+    public function variant(string $variant): static
     {
+        if (! in_array($variant, self::VARIANTS, true)) {
+            throw new InvalidArgumentException("Unknown button variant [{$variant}].");
+        }
+
         $this->variant = $variant;
 
         return $this;
@@ -112,23 +135,23 @@ final class Button implements DesignComponent
     private function applyNeutralVariant(MainBackendComponent $button): void
     {
         match ($this->variant) {
-            ButtonVariant::Default => $button
+            self::DEFAULT => $button
                 ->setTheme('surface', 'raised')
                 ->setTheme('ink', 'on-surface')
                 ->setTheme('line', 'control')
                 ->setTheme('surface', 'hover-raised'),
-            ButtonVariant::Primary => $button
+            self::PRIMARY => $button
                 ->setTheme('surface', 'inverse')
                 ->setTheme('ink', 'inverse')
                 ->setTheme('surface', 'hover-inverse'),
-            ButtonVariant::Secondary => $button
+            self::SECONDARY => $button
                 ->setTheme('surface', 'muted')
                 ->setTheme('ink', 'on-surface')
                 ->setTheme('surface', 'hover-muted'),
-            ButtonVariant::Ghost => $button
+            self::GHOST => $button
                 ->setTheme('ink', 'on-surface')
                 ->setTheme('surface', 'hover-raised'),
-            ButtonVariant::Danger => null,
+            default => null,
         };
     }
 }

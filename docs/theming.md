@@ -179,25 +179,25 @@ package-owned.
 ## Theme files
 
 A theme file returns an array of Tailwind classes. Keys are the theme keys the components
-use: the string values of most public enums, the prefixed `size.*` and `state.*` keys,
-plus structural keys such as `container` and `label`.
+use: the generic enum values, the constants on the component for its own variants, the
+prefixed `size.*` and `state.*` keys, plus structural keys such as `container` and `label`.
 
 ```php
 <?php
 
-use Juaniquillo\BackendDesignSystem\Theme\ButtonVariant;
+use Juaniquillo\BackendDesignSystem\Components\Button;
 use Juaniquillo\BackendDesignSystem\Theme\State;
 
 return [
-    ButtonVariant::Default->value => 'bg-white text-black border border-zinc-400',
-    ButtonVariant::Primary->value => 'bg-zinc-900 text-white hover:bg-zinc-700',
-    ButtonVariant::Secondary->value => 'bg-zinc-200 text-black hover:bg-zinc-300',
-    ButtonVariant::Danger->value => 'bg-red-700 text-white hover:bg-red-800',
-    ButtonVariant::Ghost->value => 'text-black hover:bg-zinc-100',
+    Button::DEFAULT => 'border',
+    Button::PRIMARY => '',
+    Button::SECONDARY => '',
+    Button::DANGER => 'bg-red-700 text-white hover:bg-red-800',
+    Button::GHOST => '',
 
-    'size.sm' => 'px-2 py-1 text-xs',
-    'size.md' => 'px-3 py-2 text-sm',
-    'size.lg' => 'px-4 py-2 text-base',
+    'size.sm' => 'text-xs',
+    'size.md' => 'text-sm',
+    'size.lg' => 'text-base',
 
     State::Disabled->value => 'opacity-50 cursor-not-allowed',
     State::Loading->value => 'opacity-75 cursor-wait',
@@ -206,8 +206,8 @@ return [
 
 Component variants use prefixed keys (`size.sm`, `state.disabled`). Shared scales keep
 the bare tokens: `Size::Sm->value` is `sm`, and the `text`, `space`, `radius`, `shadow`,
-`weight`, `surface`, `ink`, `line`, `focus` and `control` files key on their bare tokens
-directly. Components add the prefix where the theme file needs it.
+`weight`, `surface`, `ink`, `line`, `focus`, `accent` and `control` files key on their
+bare tokens directly. Components add the prefix where the theme file needs it.
 
 A design folder must provide:
 
@@ -237,6 +237,7 @@ A design folder must provide:
 | `table` | `container`, `table`, `caption`, `head`, `header`, `body`, `row`, `cell`, `footer`, `empty` |
 | `tabs` | `container`, `list`, `item`, `link`, `state.current` |
 | `textarea` | `default`, `state.disabled` |
+| `accent` | `default` |
 | `control` | `sm`, `md`, `lg` |
 | `focus` | `default` |
 | `ink` | `strong`, `body`, `muted`, `faint`, `hover-strong`, `inverse`, `on-surface` |
@@ -250,6 +251,7 @@ A design folder must provide:
 
 The shared scales split the appearance layer by role:
 
+- `accent` owns the selected control colour for checkboxes and radios.
 - `control` owns the padding shared by buttons and fields: `sm`, `md` and `lg`, keyed
   by `Size`.
 - `surface` owns backgrounds: `raised` for cards, dialogs and fields, `sunken` for
