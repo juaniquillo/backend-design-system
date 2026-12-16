@@ -5,6 +5,23 @@ All notable changes to `backend-design-system` will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [v0.11.0] - 2026-12-15
+
+### Changed (breaking)
+
+- `ButtonVariant`, `BadgeVariant` and `AlertVariant` are removed. Component-specific variants are now constants on the component: `Button::DEFAULT`, `PRIMARY`, `SECONDARY`, `DANGER`, `GHOST`; `Badge::DEFAULT`, `SUCCESS`, `INFO`, `WARNING`, `DANGER`; `Alert::INFO`, `SUCCESS`, `WARNING`, `DANGER`. `variant()` accepts a string and throws `InvalidArgumentException` on an unknown value. Migration: `ButtonVariant::Primary` becomes `Button::PRIMARY`, and the same for the other two components.
+- Theme files that key on the removed enums must switch to the component constants.
+
+### Added
+
+- `accent` design scale with a single `default` variant for checkbox and radio accents.
+- Checkboxes and radios take their accent from the `accent` scale.
+- `Input`, `Select` and `Textarea` take their text colour from `ink.on-surface`; `base` fields now carry an explicit `text-black`.
+
+### Migration
+
+- Application designs need `accent.blade.php` and must update button, badge and alert theme keys from the removed enums to the component constants.
+
 ## [v0.10.0] - 2026-12-12
 
 ### Added

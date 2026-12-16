@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 namespace Juaniquillo\BackendDesignSystem\Components;
 
+use InvalidArgumentException;
 use Juaniquillo\BackendComponents\Enums\ComponentEnum;
 use Juaniquillo\BackendComponents\MainBackendComponent;
 use Juaniquillo\BackendDesignSystem\Concerns\IsDesignComponent;
 use Juaniquillo\BackendDesignSystem\Contracts\DesignComponent;
-use Juaniquillo\BackendDesignSystem\Theme\AlertVariant;
 use Juaniquillo\BackendDesignSystem\Theme\ThemeVariants;
 use Juaniquillo\BaseBackendComponent\Contracts\BackendComponent;
 
@@ -16,7 +16,23 @@ final class Alert implements DesignComponent
 {
     use IsDesignComponent;
 
-    private AlertVariant $variant = AlertVariant::Info;
+    public const string INFO = 'info';
+
+    public const string SUCCESS = 'success';
+
+    public const string WARNING = 'warning';
+
+    public const string DANGER = 'danger';
+
+    /** @var list<string> */
+    private const array VARIANTS = [
+        self::INFO,
+        self::SUCCESS,
+        self::WARNING,
+        self::DANGER,
+    ];
+
+    private string $variant = self::INFO;
 
     private string|DesignComponent|BackendComponent|null $title = null;
 
@@ -24,8 +40,12 @@ final class Alert implements DesignComponent
 
     private bool $live = false;
 
-    public function variant(AlertVariant $variant): static
+    public function variant(string $variant): static
     {
+        if (! in_array($variant, self::VARIANTS, true)) {
+            throw new InvalidArgumentException("Unknown alert variant [{$variant}].");
+        }
+
         $this->variant = $variant;
 
         return $this;
@@ -88,7 +108,7 @@ final class Alert implements DesignComponent
         $attributes = [];
 
         if ($this->live) {
-            $attributes['role'] = in_array($this->variant, [AlertVariant::Warning, AlertVariant::Danger], true) ? 'alert' : 'status';
+            $attributes['role'] = in_array($this->variant, [self::WARNING, self::DANGER], true) ? 'alert' : 'status';
         }
 
         return $this->makeComponent(ComponentEnum::DIV)

@@ -12,9 +12,8 @@ a theme file belonging to a design.
 
 ```php
 use Juaniquillo\BackendDesignSystem\Components\Button;
-use Juaniquillo\BackendDesignSystem\Theme\ButtonVariant;
 
-echo Button::make()->label('Save')->variant(ButtonVariant::Primary);
+echo Button::make()->label('Save')->variant(Button::PRIMARY);
 ```
 
 ## Features
@@ -24,8 +23,8 @@ echo Button::make()->label('Save')->variant(ButtonVariant::Primary);
 - **Designs, not skins.** A design is a folder of theme files plus a dark-mode rule.
   Switching designs is a config key.
 - **Themes are plain files.** One file per component or shared scale, returning an
-  array of Tailwind classes keyed by enum values or bare tokens. A missing key is an
-  error, not a silently unstyled element.
+  array of Tailwind classes keyed by enum values, component constants or bare tokens.
+  A missing key is an error, not a silently unstyled element.
 - **Design tokens.** Radius, spacing, control padding, type size, weight, elevation,
   focus and the neutral palette are separate scales, so appearance stays portable
   across designs.
@@ -93,19 +92,18 @@ theme classes, so either publish the themes, scaffold an application theme, or a
 
 ```php
 use Juaniquillo\BackendDesignSystem\Components\Button;
-use Juaniquillo\BackendDesignSystem\Theme\ButtonVariant;
 use Juaniquillo\BackendDesignSystem\Theme\Size;
 
 echo Button::make()
     ->label('Save changes')
-    ->variant(ButtonVariant::Primary)
+    ->variant(Button::PRIMARY)
     ->size(Size::Lg);
 ```
 
 In Blade, echo the component directly. It is `Htmlable`, so Blade does not escape it:
 
 ```blade
-{{ Button::make()->label('Save changes')->variant(ButtonVariant::Primary) }}
+{{ Button::make()->label('Save changes')->variant(Button::PRIMARY) }}
 ```
 
 ## How it works

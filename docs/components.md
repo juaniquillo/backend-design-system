@@ -29,10 +29,10 @@ Livewire attributes through `attributes(array $attributes)`.
 | Component | Fluent API |
 |---|---|
 | `Accordion` | `summary()`, `content()`, `open(bool)` |
-| `Alert` | `variant(AlertVariant)`, `title()`, `body()`, `live(bool)` |
-| `Badge` | `label()`, `variant(BadgeVariant)` |
+| `Alert` | `variant(string)`, `title()`, `body()`, `live(bool)` |
+| `Badge` | `label()`, `variant(string)` |
 | `Breadcrumb` | `items(array)`, `separator(string)` |
-| `Button` | `label()`, `variant(ButtonVariant)`, `size(Size)`, `type(string)`, `disabled(bool)`, `loading(bool)` |
+| `Button` | `label()`, `variant(string)`, `size(Size)`, `type(string)`, `disabled(bool)`, `loading(bool)` |
 | `Card` | `title()`, `body()`, `footer()`, `getTitle()`, `getBody()`, `getFooter()`, `titleLevel(int\|HeadingLevel)` |
 | `Checkbox` | `name()`, `value()`, `label()`, `checked(bool)`, `disabled(bool)`, `required(bool)` |
 | `ChoiceGroup` | `legend(string)`, `choices(array)`, `error()`, `id(?string)` |
@@ -59,26 +59,31 @@ Livewire attributes through `attributes(array $attributes)`.
 ```php
 use Juaniquillo\BackendDesignSystem\Components\Badge;
 use Juaniquillo\BackendDesignSystem\Components\Button;
-use Juaniquillo\BackendDesignSystem\Theme\BadgeVariant;
-use Juaniquillo\BackendDesignSystem\Theme\ButtonVariant;
 use Juaniquillo\BackendDesignSystem\Theme\Size;
 
-Button::make()->label('Delete')->variant(ButtonVariant::Danger);
+Button::make()->label('Delete')->variant(Button::DANGER);
 Button::make()->label('Small')->size(Size::Sm);
 Button::make()->label('Disabled')->disabled();
 Button::make()->label('Saving')->loading();
 
-Badge::make()->label('Active')->variant(BadgeVariant::Success);
+Badge::make()->label('Active')->variant(Badge::SUCCESS);
 ```
 
 `Button::loading()` also disables the button and adds `aria-busy="true"`.
 `Button::type()` defaults to `button`; set `type('submit')` when it submits a form.
 
+Component variants are constants on the component:
+
+| Component | Constants |
+|---|---|
+| `Button` | `DEFAULT`, `PRIMARY`, `SECONDARY`, `DANGER`, `GHOST` |
+| `Badge` | `DEFAULT`, `SUCCESS`, `INFO`, `WARNING`, `DANGER` |
+| `Alert` | `INFO`, `SUCCESS`, `WARNING`, `DANGER` |
+
+The shared vocabularies stay enums:
+
 | Enum | Cases |
 |---|---|
-| `ButtonVariant` | `Default`, `Primary`, `Secondary`, `Danger`, `Ghost` |
-| `BadgeVariant` | `Default`, `Success`, `Info`, `Warning`, `Danger` |
-| `AlertVariant` | `Info`, `Success`, `Warning`, `Danger` |
 | `HeadingLevel` | `H1`, `H2`, `H3`, `H4`, `H5`, `H6` |
 | `Size` | `Sm`, `Md`, `Lg` |
 | `State` | `Disabled`, `Loading`, `Current` |
@@ -218,10 +223,9 @@ and DELETE.
 
 ```php
 use Juaniquillo\BackendDesignSystem\Components\Alert;
-use Juaniquillo\BackendDesignSystem\Theme\AlertVariant;
 
 echo Alert::make()
-    ->variant(AlertVariant::Danger)
+    ->variant(Alert::DANGER)
     ->title('Export failed')
     ->body('The file could not be generated.')
     ->live();
@@ -337,13 +341,12 @@ use Juaniquillo\BackendDesignSystem\Components\Button;
 use Juaniquillo\BackendDesignSystem\Components\Dialog;
 use Juaniquillo\BackendDesignSystem\Components\Table;
 use Juaniquillo\BackendDesignSystem\Components\Tabs;
-use Juaniquillo\BackendDesignSystem\Theme\BadgeVariant;
 
 Table::make()
     ->caption('Team members')
     ->headers(['Name', 'Status'])
     ->rows([
-        ['Alice', Badge::make()->label('Active')->variant(BadgeVariant::Success)],
+        ['Alice', Badge::make()->label('Active')->variant(Badge::SUCCESS)],
     ])
     ->empty('No members found.');
 

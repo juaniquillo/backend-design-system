@@ -18,6 +18,12 @@ use Juaniquillo\BackendDesignSystem\Components\Text;
 use Juaniquillo\BackendDesignSystem\Tests\Support\Markup;
 use Juaniquillo\BackendDesignSystem\Theme\HeadingLevel;
 
+it('rejects unknown component variants', function () {
+    expect(fn () => Button::make()->variant('unknown'))->toThrow(InvalidArgumentException::class)
+        ->and(fn () => Badge::make()->variant('unknown'))->toThrow(InvalidArgumentException::class)
+        ->and(fn () => Alert::make()->variant('unknown'))->toThrow(InvalidArgumentException::class);
+});
+
 it('accepts a heading enum for card and dialog titles', function () {
     $card = Card::make()->title('Billing')->titleLevel(HeadingLevel::H1)->toHtml();
     $dialog = Dialog::make()->title('Delete account')->titleLevel(HeadingLevel::H4)->toHtml();

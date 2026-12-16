@@ -53,19 +53,18 @@ Publishing the themes is what lets Tailwind scan the bundled classes. Use the
 
 ```php
 use Juaniquillo\BackendDesignSystem\Components\Button;
-use Juaniquillo\BackendDesignSystem\Theme\ButtonVariant;
 use Juaniquillo\BackendDesignSystem\Theme\Size;
 
 echo Button::make()
     ->label('Save changes')
-    ->variant(ButtonVariant::Primary)
+    ->variant(Button::PRIMARY)
     ->size(Size::Lg);
 ```
 
 In Blade, echo the object directly:
 
 ```blade
-{{ Button::make()->label('Save changes')->variant(ButtonVariant::Primary) }}
+{{ Button::make()->label('Save changes')->variant(Button::PRIMARY) }}
 ```
 
 `Htmlable` means Blade does not escape the rendered HTML.
@@ -77,10 +76,10 @@ Every component has `make(?Design $design = null)` and `attributes(array $attrib
 | Component | Methods |
 |---|---|
 | `Accordion` | `summary()`, `content()`, `open(bool)` |
-| `Alert` | `variant(AlertVariant)`, `title()`, `body()`, `live(bool)` |
-| `Badge` | `label()`, `variant(BadgeVariant)` |
+| `Alert` | `variant(string)`, `title()`, `body()`, `live(bool)` |
+| `Badge` | `label()`, `variant(string)` |
 | `Breadcrumb` | `items(array)`, `separator(string)` |
-| `Button` | `label()`, `variant(ButtonVariant)`, `size(Size)`, `type(string)`, `disabled(bool)`, `loading(bool)` |
+| `Button` | `label()`, `variant(string)`, `size(Size)`, `type(string)`, `disabled(bool)`, `loading(bool)` |
 | `Card` | `title()`, `body()`, `footer()`, `getTitle()`, `getBody()`, `getFooter()`, `titleLevel(int\|HeadingLevel)` |
 | `Checkbox` | `name()`, `value()`, `label()`, `checked(bool)`, `disabled(bool)`, `required(bool)` |
 | `ChoiceGroup` | `legend(string)`, `choices(array)`, `error()`, `id(?string)` |
@@ -135,19 +134,24 @@ use Juaniquillo\BackendDesignSystem\Components\Textarea;
 ### Enums
 
 ```php
-use Juaniquillo\BackendDesignSystem\Theme\AlertVariant;
-use Juaniquillo\BackendDesignSystem\Theme\BadgeVariant;
-use Juaniquillo\BackendDesignSystem\Theme\ButtonVariant;
 use Juaniquillo\BackendDesignSystem\Theme\HeadingLevel;
 use Juaniquillo\BackendDesignSystem\Theme\Size;
+use Juaniquillo\BackendDesignSystem\Theme\State;
 use Juaniquillo\BackendDesignSystem\Theme\Trend;
 ```
 
+Component variants are constants on the component:
+
+| Component | Constants |
+|---|---|
+| `Button` | `DEFAULT`, `PRIMARY`, `SECONDARY`, `DANGER`, `GHOST` |
+| `Badge` | `DEFAULT`, `SUCCESS`, `INFO`, `WARNING`, `DANGER` |
+| `Alert` | `INFO`, `SUCCESS`, `WARNING`, `DANGER` |
+
+The shared vocabularies stay enums:
+
 | Enum | Cases |
 |---|---|
-| `ButtonVariant` | `Default`, `Primary`, `Secondary`, `Danger`, `Ghost` |
-| `BadgeVariant` | `Default`, `Success`, `Info`, `Warning`, `Danger` |
-| `AlertVariant` | `Info`, `Success`, `Warning`, `Danger` |
 | `HeadingLevel` | `H1`, `H2`, `H3`, `H4`, `H5`, `H6` |
 | `Size` | `Sm`, `Md`, `Lg` |
 | `State` | `Disabled`, `Loading`, `Current` |
@@ -158,7 +162,7 @@ use Juaniquillo\BackendDesignSystem\Theme\Trend;
 ### Button
 
 ```php
-Button::make()->label('Delete')->variant(ButtonVariant::Danger);
+Button::make()->label('Delete')->variant(Button::DANGER);
 Button::make()->label('Small')->size(Size::Sm);
 Button::make()->label('Disabled')->disabled();
 Button::make()->label('Saving')->loading();
@@ -171,10 +175,10 @@ Button::make()->label('Submit')->type('submit');
 ### Badge and alert
 
 ```php
-Badge::make()->label('Active')->variant(BadgeVariant::Success);
+Badge::make()->label('Active')->variant(Badge::SUCCESS);
 
 Alert::make()
-    ->variant(AlertVariant::Warning)
+    ->variant(Alert::WARNING)
     ->title('Careful')
     ->body('This action cannot be undone.')
     ->live();
@@ -358,7 +362,7 @@ Table::make()
     ->caption('Team members')
     ->headers(['Name', 'Status'])
     ->rows([
-        ['Alice', Badge::make()->label('Active')->variant(BadgeVariant::Success)],
+        ['Alice', Badge::make()->label('Active')->variant(Badge::SUCCESS)],
     ])
     ->empty('No members found.');
 
@@ -584,19 +588,19 @@ Theme files are `.blade.php` files that return arrays. They are not Blade templa
 ```php
 <?php
 
-use Juaniquillo\BackendDesignSystem\Theme\ButtonVariant;
+use Juaniquillo\BackendDesignSystem\Components\Button;
 use Juaniquillo\BackendDesignSystem\Theme\State;
 
 return [
-    ButtonVariant::Default->value => 'bg-white text-black border border-zinc-400',
-    ButtonVariant::Primary->value => 'bg-zinc-900 text-white hover:bg-zinc-700',
-    ButtonVariant::Secondary->value => 'bg-zinc-200 text-black hover:bg-zinc-300',
-    ButtonVariant::Danger->value => 'bg-red-700 text-white hover:bg-red-800',
-    ButtonVariant::Ghost->value => 'text-black hover:bg-zinc-100',
+    Button::DEFAULT => 'border',
+    Button::PRIMARY => '',
+    Button::SECONDARY => '',
+    Button::DANGER => 'bg-red-700 text-white hover:bg-red-800',
+    Button::GHOST => '',
 
-    'size.sm' => 'px-2 py-1 text-xs',
-    'size.md' => 'px-3 py-2 text-sm',
-    'size.lg' => 'px-4 py-2 text-base',
+    'size.sm' => 'text-xs',
+    'size.md' => 'text-sm',
+    'size.lg' => 'text-base',
 
     State::Disabled->value => 'opacity-50 cursor-not-allowed',
 ];
@@ -633,6 +637,7 @@ Required files and keys:
 | `table` | `container`, `table`, `caption`, `head`, `header`, `body`, `row`, `cell`, `footer`, `empty` |
 | `tabs` | `container`, `list`, `item`, `link`, `state.current` |
 | `textarea` | `default`, `state.disabled` |
+| `accent` | `default` |
 | `control` | `sm`, `md`, `lg` |
 | `focus` | `default` |
 | `ink` | `strong`, `body`, `muted`, `faint`, `hover-strong`, `inverse`, `on-surface` |
@@ -736,7 +741,7 @@ bag automatically.
 ## Common mistakes
 
 - Writing raw `<button>` or `<input>` markup instead of using a component.
-- Passing a string like `'primary'` where a `ButtonVariant` case is expected.
+- Using a variant string that is not one of the component constants.
 - Adding Tailwind classes with `attributes()` instead of editing or creating a theme.
 - Calling `component()` just to nest a component; slots accept design components
   directly.

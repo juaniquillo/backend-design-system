@@ -1,15 +1,15 @@
 <?php
 
-use Juaniquillo\BackendDesignSystem\Theme\ButtonVariant;
+use Juaniquillo\BackendDesignSystem\Components\Button;
 use Juaniquillo\BackendDesignSystem\Theme\State;
 
 // Base dark: dark only.
 return [
-    ButtonVariant::Default->value => 'border',
-    ButtonVariant::Primary->value => '',
-    ButtonVariant::Secondary->value => '',
-    ButtonVariant::Danger->value => 'bg-red-900 text-white hover:bg-red-800',
-    ButtonVariant::Ghost->value => '',
+    Button::DEFAULT => 'border',
+    Button::PRIMARY => '',
+    Button::SECONDARY => '',
+    Button::DANGER => 'bg-red-900 text-white hover:bg-red-800',
+    Button::GHOST => '',
     'size.sm' => 'text-xs',
     'size.md' => 'text-sm',
     'size.lg' => 'text-base',

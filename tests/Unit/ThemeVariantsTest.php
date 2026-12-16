@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-use Juaniquillo\BackendDesignSystem\Theme\ButtonVariant;
+use Juaniquillo\BackendDesignSystem\Components\Button;
 use Juaniquillo\BackendDesignSystem\Theme\Size;
 use Juaniquillo\BackendDesignSystem\Theme\State;
 use Juaniquillo\BackendDesignSystem\Theme\ThemeVariants;
@@ -14,7 +14,7 @@ it('uses bare size values and prefixes them for component themes', function () {
 
 it('builds look, size and state variants', function () {
     expect(ThemeVariants::make()
-        ->look(ButtonVariant::Primary)
+        ->look(Button::PRIMARY)
         ->size(Size::Sm)
         ->state(State::Disabled)
         ->all())->toBe(['primary', 'size.sm', 'state.disabled']);

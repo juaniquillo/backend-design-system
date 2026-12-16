@@ -75,6 +75,7 @@ final class Checkbox implements DesignComponent
         $box = $this->makeComponent(ComponentEnum::CHECKBOX_INPUT)
             ->setThemeManager($this->design->themeManager)
             ->setTheme('checkbox', 'box')
+            ->setTheme('accent', 'default')
             ->setTheme('focus', 'default');
 
         if ($this->name !== '') {
