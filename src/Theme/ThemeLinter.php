@@ -285,13 +285,7 @@ final readonly class ThemeLinter
 
     private function hasDarkToken(string $classes): bool
     {
-        foreach ($this->tokens($classes) as $token) {
-            if (in_array('dark', explode(':', $token), true)) {
-                return true;
-            }
-        }
-
-        return false;
+        return array_any($this->tokens($classes), fn (string $token): bool => in_array('dark', explode(':', $token), true));
     }
 
     /**
