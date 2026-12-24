@@ -3,7 +3,7 @@
 [![CI](https://github.com/juaniquillo/backend-design-system/actions/workflows/ci.yml/badge.svg)](https://github.com/juaniquillo/backend-design-system/actions/workflows/ci.yml)
 [![Latest Version](https://img.shields.io/github/release/juaniquillo/backend-design-system.svg)](https://github.com/juaniquillo/backend-design-system/releases)
 [![License](https://img.shields.io/github/license/juaniquillo/backend-design-system.svg)](LICENSE.md)
-[![PHP](https://img.shields.io/badge/php-%5E8.3-777bb4.svg)](https://www.php.net)
+[![PHP](https://img.shields.io/badge/php-%5E8.4-777bb4.svg)](https://www.php.net)
 [![Laravel](https://img.shields.io/badge/laravel-12%7C13-ff2d20.svg)](https://laravel.com)
 
 A Laravel design system for building UIs in PHP. Components are plain PHP objects,
@@ -48,9 +48,9 @@ echo Button::make()->label('Save')->variant(Button::PRIMARY);
 
 ## Requirements
 
-- PHP `^8.3`
+- PHP `^8.4`
 - Laravel `12` or `13`
-- [`juaniquillo/laravel-backend-component`](https://github.com/juaniquillo/laravel-backend-component) `^0.12`
+- [`juaniquillo/laravel-backend-component`](https://github.com/juaniquillo/laravel-backend-component) `^0.13`
 - [`juaniquillo/base-backend-component`](https://github.com/juaniquillo/base-backend-component) `^0.1`
 
 ## Installation
