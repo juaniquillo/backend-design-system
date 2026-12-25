@@ -51,7 +51,7 @@ echo Button::make()->label('Save')->variant(Button::PRIMARY);
 - PHP `^8.4`
 - Laravel `12` or `13`
 - [`juaniquillo/laravel-backend-component`](https://github.com/juaniquillo/laravel-backend-component) `^0.13`
-- [`juaniquillo/base-backend-component`](https://github.com/juaniquillo/base-backend-component) `^0.1`
+- [`juaniquillo/base-backend-component`](https://github.com/juaniquillo/base-backend-component) `^0.2`
 
 ## Installation
 
